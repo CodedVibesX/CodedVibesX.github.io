@@ -17,7 +17,7 @@ const spots = []; let people = 0, nowhere = 0;
 for (const r of rows) {
   const p = at.get(r['preopen camis']); if (!p || !(p[0] > 40.4 && p[0] < 41) || !(p[1] < -73.6 && p[1] > -74.3)) { nowhere++; continue; }
   if (isPerson(r['Company name'])) { people++; continue; }
-  spots.push([r['Company name'].replace(/([A-Za-z])[-‐-―]+(?=[A-Za-z])/g, '$1 '), r['Street Address'], id(hoods, /park, cemetery|airport/i.test(r['preopen neighborhood']) ? 'Parks and other places' : r['preopen neighborhood']), id(boros, r['City'] === 'New York' ? 'Manhattan' : r['City']), id(types, r['preopen business type']), r['Postal Code'], +p[0].toFixed(5), +p[1].toFixed(5), before.size && !before.has(r['preopen camis']) ? 1 : 0]);
+  spots.push([r['Company name'].replace(/([A-Za-z])[-‐-―]+(?=[A-Za-z])/g, '$1 '), r['Street Address'], id(hoods, /park, cemetery|airport/i.test(r['preopen neighborhood']) ? 'Parks and other places' : r['preopen neighborhood'].replace('Co, op City', 'Co op City')), id(boros, r['City'] === 'New York' ? 'Manhattan' : r['City']), id(types, r['preopen business type']), r['Postal Code'], +p[0].toFixed(5), +p[1].toFixed(5), before.size && !before.has(r['preopen camis']) ? 1 : 0]);
 }
 const kept = new Set(spots.map((s) => s[6] + ',' + s[7]));
 const dim = [...new Set(snap.rows.map((r) => [Number(r.latitude), Number(r.longitude)]).filter((p) => p[0] > 40.4 && p[0] < 41 && p[1] < -73.6 && p[1] > -74.3).map((p) => p.map((v) => +v.toFixed(4)).join(',')))].map((s) => s.split(',').map(Number)).filter((p) => !kept.has(p.join(',')));
