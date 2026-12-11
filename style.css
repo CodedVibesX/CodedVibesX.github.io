@@ -136,7 +136,7 @@ h1 { font: 500 clamp(86px, 37vw, 151px)/.8 var(--sans); letter-spacing: -.06em; 
 .case figure { margin-top: 12px; }
 .shot { border-radius: 10px; overflow: hidden; background: #fff; }
 .case img { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; }
-.c0 img { aspect-ratio: 534 / 292; }
+.c0 img { aspect-ratio: 1200 / 640; }
 .c0 .shot { background: #f2f2f2; box-shadow: inset 0 0 0 1px var(--hair); }
 .c1 img { aspect-ratio: 16 / 9; }
 .c1 .shot { background: #f7f7f7; }
@@ -425,7 +425,7 @@ body.dock-aware .rec { padding-bottom: calc(20px + env(safe-area-inset-bottom));
   .case.c0 { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: 56px; align-items: start; margin-bottom: 64px; }
   .c0 > * { grid-column: 2; }
   .c0 > figure { grid-column: 1; grid-row: 1 / span 6; margin-top: 0; }
-  .c0 img { aspect-ratio: 534 / 292; }
+  .c0 img { aspect-ratio: 1200 / 640; }
 
   .ops { padding: 120px 0 128px; }
   .opsgrid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); column-gap: 64px; margin-top: 56px; align-items: start; }
