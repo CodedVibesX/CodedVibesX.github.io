@@ -254,7 +254,7 @@
     flight = null; ask();
   };
   if ('ResizeObserver' in window) new ResizeObserver(refit).observe(box); else addEventListener('resize', refit);
-  fetch('data/food.json').then((r) => r.json()).then((j) => {
+  fetch('data/food.json?v=9cf02aba').then((r) => r.json()).then((j) => {
     spots = j.spots.map(([name, street, h, b, t, zip, lat, lon, fresh]) => {
       const hood = j.hoods[h], boro = j.boros[b];
       name = name.replace(/\s+[-\u2010-\u2015]\s*|\s*[-\u2010-\u2015]\s+/g, ', ');

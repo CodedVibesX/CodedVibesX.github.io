@@ -1,6 +1,6 @@
 # codedvibesx.github.io
 
-My site. It reads like the handoff an EMT gives at the hospital door: Situation, Background, Assessment, Recommendation. The first screen says who I am, what job I want, and shows the numbers behind three demos you can open and a game server I launched.
+My site. It reads like the handoff an EMT gives at the hospital door: Situation, Background, Assessment, Recommendation. The first screen says who I am, what job I want, and shows the numbers behind four demos you can open. The newest is a field test of when a coding agent calls Exa's search.
 
 Near the end, "Open the map" shows New York with a dot for every place to eat that filed for a food permit and has not had its first city inspection. Type a street, a neighborhood or a ZIP, or tap "Near me". It is the same city list [Preopen](https://github.com/CodedVibesX/preopen) works from.
 
