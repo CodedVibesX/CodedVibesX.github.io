@@ -1,0 +1,50 @@
+/* lines 225 to 274 of the live site style.css: the map block. Uses the live site tokens (--ink, --paper, --muted, --demo); define them or replace. */
+/* ---------- the map: one row closed, the whole tool inside the panel ---------- */
+.att { padding: 30px 0 30px; border-top: 1px solid var(--hair); }
+.att-row h2 { font: 500 20px/1.25 var(--sans); letter-spacing: -.035em; text-wrap: pretty; }
+.ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 14px; }
+.opener { min-width: 158px; gap: 8px; }
+.opener svg { transition: transform .2s ease; }
+.opener[aria-expanded="true"] svg { transform: rotate(180deg); }
+.src { font-size: 14px; line-height: 1.35; color: var(--mute); }
+.ctl .src { flex: 1 1 150px; }
+.ns { padding-top: 12px; font-size: 16px; }
+.panel { margin-top: 26px; }
+.two { font-size: 15px; line-height: 1.45; color: var(--mute); text-wrap: pretty; }
+.find { margin-top: 18px; scroll-margin-top: 8px; }
+.find label { display: block; font: 500 13.5px/1.1 var(--sans); color: var(--mute); margin-bottom: 9px; }
+.field { display: flex; gap: 6px; padding: 5px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px rgba(10, 10, 10, .22); }
+.field input { flex: 1; min-width: 0; min-height: 46px; padding: 0 14px; border: 0; background: transparent; font-size: 17px; border-radius: 999px; }
+.field input::placeholder { color: #6b6b6b; }
+.field input:focus-visible { outline-offset: -2px; }
+input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+.field .btn { min-height: 46px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.chip-b { min-height: 44px; padding: 0 15px; font-size: 15px; }
+.chip-b[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.wide-only { display: none; }
+.priv { margin-top: 8px; font-size: 14px; color: var(--mute); }
+.sum { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 12px; margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--ink); }
+#found { font: 500 20px/1.25 var(--sans); letter-spacing: -.02em; outline: none; min-width: 0; overflow-wrap: anywhere; }
+#foundsub { grid-column: 1; min-width: 0; overflow-wrap: anywhere; font-size: 14px; line-height: 1.4; color: var(--mute); }
+#back { grid-row: 1 / span 2; grid-column: 2; font-size: 14px; }
+.key { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 10px; font-size: 14px; }
+.key span { display: inline-flex; align-items: center; gap: 7px; }
+.key i { width: 10px; height: 10px; border-radius: 50%; display: block; }
+.key .k-new { background: var(--demo); }
+.key .k-old { background: #8f8f8f; }
+.key .k-off { background: rgba(10, 10, 10, .16); }
+.mapbox { position: relative; height: 300px; margin-top: 12px; border-radius: 10px; background: #fafafa; box-shadow: inset 0 0 0 1px var(--hair); overflow: hidden; }
+.mapbox canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; touch-action: pan-y; }
+.tip { position: absolute; z-index: 2; transform: translate(-50%, calc(-100% - 12px)); max-width: 240px; padding: 9px 12px; border-radius: 10px; background: var(--ink); color: var(--paper); font-size: 14px; line-height: 1.35; pointer-events: none; }
+.tip b { display: block; font-size: 15px; font-weight: 600; }
+.list { margin-top: 8px; max-height: 460px; overflow: auto; }
+.list li a { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; column-gap: 8px; padding: 9px 2px; min-height: 48px; border-bottom: 1px solid var(--hair); text-decoration: none; }
+.list .no { grid-row: 1 / span 2; font: 500 13.5px/1.6 var(--mono); font-variant-numeric: tabular-nums; }
+.list b { font-weight: 500; font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.list span.ad { grid-column: 2; font-size: 14px; color: var(--mute); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.list i { grid-row: 1 / span 2; grid-column: 3; align-self: center; font: 500 12.5px/1 var(--mono); font-style: normal; text-transform: uppercase; letter-spacing: .06em; }
+.list i { color: var(--demo); }
+.list i.far { color: var(--mute); text-transform: none; letter-spacing: 0; }
+.list a:hover b { text-decoration: underline; }
+.list .cut { padding: 12px 2px 4px; font-size: 14px; color: var(--mute); }
