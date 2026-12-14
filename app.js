@@ -74,13 +74,13 @@
   // The edition sets reading order. The Work filter can still narrow that list.
   const editions = {
     eval: ['Exa measures tool selection. Agentgate tests approval rules. Access Lab checks recovery after a missing confirmation.',
-      'exa agentgate accesslab preopen priormap trustline creative-intel palworld'],
-    gtm: ['Preopen turns permits into sales routes. Priormap flags phone numbers worth checking.',
-      'preopen priormap accesslab exa trustline agentgate creative-intel palworld'],
+      'exa agentgate accesslab nextunit preopen priormap trustline creative-intel palworld'],
+    gtm: ['Nextunit checks restaurant groups. Preopen turns permits into sales routes. Priormap checks contact data.',
+      'nextunit preopen priormap accesslab exa trustline agentgate creative-intel palworld'],
     ops: ['Try a failed access request. See what the workflow checks before it retries.',
-      'accesslab palworld exa agentgate trustline creative-intel preopen priormap'],
+      'accesslab palworld exa agentgate trustline creative-intel nextunit preopen priormap'],
     fde: ['Change the approval policy in Temporary Access Lab and see how a pending request responds.',
-      'accesslab trustline creative-intel exa agentgate preopen priormap palworld']
+      'accesslab trustline creative-intel exa agentgate nextunit preopen priormap palworld']
   };
   const roleButtons = all('[data-role]');
   const roleMenu = one('.edition select');

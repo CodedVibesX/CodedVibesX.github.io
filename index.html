@@ -110,7 +110,7 @@
       <button class="btn ink" data-intro-open aria-haspopup="dialog"><svg class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><path d="M6 3l14 9-14 9z"/></svg>Walk through Preopen</button>
     </div>
 
-  <p id="lead-proof" aria-live="polite">Preopen turns city permits into sales routes.</p>
+  <p id="lead-proof" aria-live="polite">Nextunit checks restaurant groups. Preopen turns permits into sales routes.</p>
   <p class="legend">Independent projects. Sales demos use public records. Sales outcomes are unmeasured. Palworld was a live server.</p>
   <div class="projects">
     <article data-project="accesslab" id="p-accesslab" tabindex="-1" data-roles="ops fde eval">
@@ -146,6 +146,20 @@
       <div class="sources">
         <div class="actions"><a class="btn demo" href="https://codedvibesx.github.io/exa-agentsearch/" aria-label="Open the demo for Exa agent search"><span class="long-demo">Open the demo</span><span class="short-demo">Demo</span><svg class="go" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="btn code" aria-label="Code for Exa agent search" href="https://github.com/CodedVibesX/exa-agentsearch">Code<svg class="go" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
 <div class="proof" aria-label="Evidence for Exa agent search"><a data-evidence="demo" href="https://codedvibesx.github.io/exa-agentsearch/">Demo</a><a data-evidence="data" href="https://github.com/CodedVibesX/exa-agentsearch/blob/main/RESULTS.md#L310-L316">Real data</a><a data-evidence="tests" href="https://github.com/CodedVibesX/exa-agentsearch/actions">Tests</a><a data-evidence="review" href="https://github.com/CodedVibesX/exa-agentsearch/blob/main/METHOD.md#L100">Independent review</a></div>
+      </div>
+    </article>
+    <article data-project="nextunit" id="p-nextunit" tabindex="-1" data-roles="gtm">
+      <div class="title"><span class="tag">Built Dec 2026</span><h3>Nextunit</h3></div>
+      <figure class="demo-art"><img src="img/demos/nextunit.webp" alt="Nextunit showing a restaurant filing and evidence for an operator match."></figure>
+      <div class="story">
+
+        <h4>Is this a second location or just a familiar name?</h4>
+        <p>I grouped NYC restaurant filings into <strong>162 accounts</strong>. Of 52 potential leads, 25 shared a legal entity with an existing site. The other 27 had weaker links.</p>
+        <p class="rule"><strong>Try it</strong> Reject a match and watch the lead list and CRM export change. Undo it to restore the account.</p>
+      </div>
+      <div class="sources">
+        <div class="actions"><a class="btn demo" href="https://codedvibesx.github.io/nextunit/" aria-label="Open the demo for Nextunit"><span class="long-demo">Open the demo</span><span class="short-demo">Demo</span><svg class="go" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="btn code" aria-label="Code for Nextunit" href="https://github.com/CodedVibesX/nextunit">Code<svg class="go" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+<div class="proof" aria-label="Evidence for Nextunit"><a data-evidence="demo" href="https://codedvibesx.github.io/nextunit/">Demo</a><a data-evidence="data" href="https://github.com/CodedVibesX/nextunit/blob/main/data/out/summary.json">Counts</a><a data-evidence="tests" href="https://github.com/CodedVibesX/nextunit/blob/main/web/selftest.mjs">Tests</a><a href="https://github.com/CodedVibesX/nextunit#known-limits">Limits</a></div>
       </div>
     </article>
     <article data-project="preopen" id="p-preopen" tabindex="-1" data-roles="gtm">
@@ -242,11 +256,17 @@
   </div>
 <div class="more">  <div class="filters" role="group" aria-label="Filter projects by role" hidden>
     <button data-filter="featured" aria-pressed="true">Top 3</button><button data-filter="all" aria-pressed="false">Show all 8</button><button data-filter="gtm" aria-pressed="false">GTM Engineering</button><button data-filter="ops" aria-pressed="false">AI Operations</button><button data-filter="fde" aria-pressed="false">Forward Deployed</button><button data-filter="eval" aria-pressed="false">AI Evaluation</button>
-    <span aria-live="polite" id="count">8 projects shown</span>
+    <span aria-live="polite" id="count">9 projects shown</span>
   </div>
 </div>
 <div class="notes"><details class="fold" id="decisions"><summary>Decisions I Made</summary>
   <div class="choices">
+    <article data-choice="nextunit">
+      <span class="tag">Nextunit</span>
+      <h3>A shared name can fool a sales team.</h3>
+      <p>I kept 110 uncertain accounts out of the export. A rep can inspect the records and confirm a candidate without changing the evidence behind it.</p>
+      <a href="https://github.com/CodedVibesX/nextunit/blob/main/engine/lists.js">Inspect the review rules ↗</a>
+    </article>
     <article data-choice="preopen">
       <span class="tag">Preopen</span>
       <h3>Check the list before sending a rep out.</h3>
@@ -445,7 +465,7 @@
     <a href="https://github.com/CodedVibesX/temporary-access-lab/blob/main/test/api.test.mjs"><span><b>REST API testing</b>Check that a repeated request returns the same receipt.</span><strong>API tests ↗</strong></a>
     <a href="#p-preopen"><span><b>GTM automation</b>Turn permits into routes and a CRM file.</span><strong>Preopen ↗</strong></a>
     <a href="#p-priormap"><span><b>Lead ranking and routing</b>Rank practices in call order.</span><strong>Priormap ↗</strong></a>
-    <a href="#p-preopen"><span><b>Data cleaning</b>Merge repeat filings and flag old listings.</span><strong>Preopen ↗</strong></a>
+    <a href="#p-nextunit"><span><b>Data cleaning</b>Merge duplicate filings and flag uncertain matches.</span><strong>Nextunit ↗</strong></a>
     <a href="#p-exa"><span><b>AI evaluation</b>Check tool use against recorded runs.</span><strong>Exa agent search ↗</strong></a>
     <a href="#p-preopen"><span><b>Quality assurance (QA)</b>Check routes and exports before release.</span><strong>Preopen ↗</strong></a>
     <a href="#p-creative-intel"><span><b>MCP tools</b>Give agents ad testing tools for sample data.</span><strong>Creative Intel ↗</strong></a>
