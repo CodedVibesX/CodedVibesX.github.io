@@ -74,11 +74,11 @@
   // The edition sets reading order. The Work filter can still narrow that list.
   const editions = {
     gtm: ['Preopen turns permits into sales routes. Priormap flags phone numbers worth checking.',
-      'preopen priormap exa trustline agentgate creative-intel palworld'],
-    ops: ['I ran a live game server with an AI agent and tested search choices in Claude Code.',
-      'palworld exa agentgate trustline creative-intel preopen priormap'],
-    fde: ['Trustline flagged two dates for one funding round in public data.',
-      'trustline creative-intel exa agentgate preopen priormap palworld']
+      'preopen priormap accesslab exa trustline agentgate creative-intel palworld'],
+    ops: ['Try a failed access request. See what the workflow checks before it retries.',
+      'accesslab palworld exa agentgate trustline creative-intel preopen priormap'],
+    fde: ['Change the approval policy in Temporary Access Lab and see how a pending request responds.',
+      'accesslab trustline creative-intel exa agentgate preopen priormap palworld']
   };
   const roleButtons = all('[data-role]');
   const roleMenu = one('.edition select');
