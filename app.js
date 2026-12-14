@@ -73,6 +73,8 @@
   filters.forEach(b => b.onclick = () => filter(b.dataset.filter));
   // The edition sets reading order. The Work filter can still narrow that list.
   const editions = {
+    eval: ['Exa measures tool selection. Agentgate tests approval rules. Access Lab checks recovery after a missing confirmation.',
+      'exa agentgate accesslab preopen priormap trustline creative-intel palworld'],
     gtm: ['Preopen turns permits into sales routes. Priormap flags phone numbers worth checking.',
       'preopen priormap accesslab exa trustline agentgate creative-intel palworld'],
     ops: ['Try a failed access request. See what the workflow checks before it retries.',
@@ -269,7 +271,6 @@
   };
   one('[data-intro-skip]').onclick = () => intro.close();
   intro.addEventListener('close', motion);
-  const doors = all('[data-door]');
   // Clipboard failure leaves a normal text selection for the browser's Copy menu.
   async function copy(node, status, message) {
     try {
@@ -284,7 +285,6 @@
       status.textContent = 'Text selected. Use Copy in your browser.';
     }
   }
-  one('[data-copy-question]').onclick = () => copy(one('[data-question]'), one('[role=status]', doors[2]), 'Copied. Paste it into your assistant.');
   all('.doors form').forEach((form,i) => {
     const preview = form.nextElementSibling;
     const body = one('.body', preview), draft = one('[data-draft]', preview);
@@ -328,3 +328,18 @@
 
   });
 })();
+
+// Keep each skill's original link and add a direct path to the supporting work.
+for(const link of document.querySelectorAll('.skill-links > a')){
+ const card=document.querySelector(link.hash || '#p-accesslab');
+ const row=document.createElement('div');
+ link.before(row);row.append(link);
+ const evidence=document.createElement('div');evidence.className='skill-proof';
+ const tests=card.querySelector('[data-evidence="tests"]');
+ const code=card.querySelector('.actions .code');
+ for(const [label,href] of [['Project','#'+card.id],['Tests',tests?.href],['Code',code?.href]]){
+  if(!href || link.href===new URL(href,location.href).href)continue;
+  const a=document.createElement('a');a.href=href;a.textContent=label+' ↗';evidence.append(a)
+ }
+ row.append(evidence);
+}

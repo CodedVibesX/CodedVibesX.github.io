@@ -720,3 +720,12 @@ progress{width:100%;height:6px;margin:14px 0;accent-color:var(--ink);flex:none}
  .mast .date{letter-spacing:-.025em;gap:4px}
  .mast nav a:last-child{margin-right:-9px}
 }
+
+.results a.result{color:var(--ink);text-decoration:none}
+.results a.result:hover h2,#skills .skill-proof a:hover{color:var(--demo);text-decoration:underline}
+#skills .skill-proof{display:flex;align-items:center;flex-wrap:wrap;gap:0 18px}
+#skills .skill-proof a{display:inline-flex;align-items:center;font-size:15px;font-weight:600;color:var(--ink);min-height:44px;padding:0;border:0}
+#skills .skill-proof{margin:-8px 0 6px}
+#skills .skill-proof a{font-size:14px}
+
+.desks{flex-wrap:wrap}
