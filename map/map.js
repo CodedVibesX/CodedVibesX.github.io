@@ -279,7 +279,9 @@
       return { name, street, hood, boro, type: j.types[t], zip, x: px(lon), y: py(lat), fresh, nameKey: plain(name), streetKey: plain(street), boroKey: plain(boro), hoodKey: [hood, ...hood.split(/, | and /)].map(plain).join('|') };
     });
     dim = j.dim.map(([lat, lon]) => ({ x: px(lon), y: py(lat) }));
-    $('source').textContent = `Map data: NYC Open Data, pulled ${j.asOf}.`;
+    $('map-total').textContent = spots.length.toLocaleString('en-US');
+    $('map-invite').hidden = false;
+    $('source').textContent = `NYC Open Data · ${j.asOf}`;
     ready = true; if (W && H) view = home(); ask();
     if (pending) { const run = pending; pending = null; run(); }
     else { const q = new URLSearchParams(location.search).get('q'); if (q) { $('q').value = q; search(q); } }

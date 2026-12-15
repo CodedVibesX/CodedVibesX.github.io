@@ -1,0 +1,121 @@
+/* Brooklyn field sales exercise */
+#nyc-map .visit-dek{max-width:78ch;font-size:clamp(17px,1.45vw,20px);color:#4c4943;line-height:1.4;margin-top:12px}
+#visit-demo{margin-top:21px}
+#visit-demo svg{flex:none;width:18px;height:18px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.visit-controls,.visit-settings,.areas,.visit-settings label,.itinerary-title,.visit-dialog-head{display:flex;align-items:center}
+.visit-controls,.itinerary-title,.visit-dialog-head{justify-content:space-between;gap:10px}
+.visit-controls{margin-bottom:14px;flex-wrap:wrap}
+.areas{gap:6px}
+.areas button{font-size:15px;border-color:var(--hair);background:white}
+.areas button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.visit-settings{gap:16px}
+.visit-settings label{min-height:44px;font-size:15px;font-weight:560;gap:9px;cursor:pointer}
+.visit-settings input{margin:0;width:19px;height:19px;accent-color:var(--demo);cursor:pointer}
+#visit-reset,#visit-close{padding:6px 9px;border-color:transparent;gap:6px}
+#visit-reset:disabled{opacity:.72;color:var(--mute)}
+.visit-board{display:grid;grid-template-columns:1.35fr 1fr;align-items:stretch;gap:clamp(14px,1.6vw,26px)}
+.visit-figure,.visit-plan{background:#fffefa;border:1px solid var(--hair);border-radius:7px;min-width:0}
+.visit-figure{display:flex;flex-direction:column;overflow:hidden}
+#route-map{position:relative;isolation:isolate;flex:1 1 auto;min-height:320px;background:#e6e3da}
+#route-map canvas,#route-pins{position:absolute;inset:0;width:100%;height:100%}
+.visit-badge,.route-north{position:absolute;background:#fffefa;box-shadow:0 1px 4px #211c0d26;border:1px solid #0001;pointer-events:none}
+.visit-badge{left:14px;top:14px;padding:7px 11px;border-radius:4px;font-size:14px;line-height:1.2;font-weight:650}
+.route-north{top:12px;right:12px;padding:4px 7px;display:grid;gap:2px;justify-items:center;font:650 12px/1 var(--mono);border-radius:4px}
+#route-map .route-north svg{width:14px;height:15px}
+#route-map .visit-pin{position:absolute;transform:translate(-50%,-50%);padding:0;background:none;border:0;color:white;font:690 15px/1 var(--sans);width:44px;height:44px;border-radius:50%}
+.visit-pin:before{content:"";position:absolute;inset:5px;z-index:-1;background:var(--ink);border:2px solid white;box-shadow:0 1px 5px #17130355;border-radius:50%}
+.visit-pin[aria-pressed=true]:before,.visit-pin:hover:before{inset:2px;background:var(--demo);box-shadow:0 0 0 5px #c42c182e,0 2px 5px #17130344}
+.visit-why{display:flex;align-items:center;gap:14px;padding:14px 18px;min-height:82px;border-top:1px solid var(--hair)}
+#why-number{color:var(--demo);font:620 26px/1.1 var(--mono);border-right:1px solid var(--hair);padding:5px 14px 5px 0}
+#why-title{font-size:19px;line-height:1.18;letter-spacing:-.026em;text-wrap:pretty;overflow-wrap:anywhere}
+#why-detail{color:var(--mute);font-size:15px;line-height:1.4;margin-top:4px}
+.visit-plan{display:flex;flex-direction:column;padding:16px 18px 18px}
+.itinerary-title{padding:0 2px 14px;flex-wrap:wrap}
+.itinerary-title h3{font-size:24px}
+#visit-length{font:600 14px/1.3 var(--sans);font-variant-numeric:tabular-nums;color:#135841;background:#e6f2eb;padding:5px 9px;border-radius:4px}
+#visit-stops{padding:0;list-style:none;flex:auto;display:grid;margin-bottom:14px}
+#visit-stops li{display:flex;gap:5px;align-items:center;border-top:1px solid #e1ded6;padding:3px 0}
+#visit-stops li:last-child{border-bottom:1px solid #e1ded6}
+#visit-stops button{border:0;text-align:left;background:none;color:var(--ink);min-width:0}
+#visit-stops .focus-stop{flex:1;justify-content:flex-start;gap:12px;padding:8px 2px;line-height:1.22}
+.place-info,.place-name,.place-street{display:block;overflow-wrap:anywhere}
+.place-name{font-size:clamp(16px,1.25vw,18px);letter-spacing:-.025em}
+.place-street{display:block;color:var(--mute);font-size:14px;font-weight:430;margin-top:3px}
+.place-n{width:25px;height:25px;display:grid;flex:none;place-items:center;color:white;background:var(--ink);border-radius:50%;font:640 13px/1 var(--sans)}
+.focus-stop[aria-pressed=true] .place-n{background:var(--demo)}
+.focus-stop[aria-pressed=true] .place-name{color:#b02615}
+.focus-stop:hover .place-name{text-decoration:underline;text-underline-offset:3px}
+#visit-stops .swap-stop{color:#544f46;font-size:14px;padding:6px;gap:5px;font-weight:540}
+#visit-stops .swap-stop:hover{color:var(--demo);background:#fbede5}
+#visit-stops .swap-stop svg{width:15px;height:15px}
+#visit-crm{width:100%;min-height:46px;margin-top:auto;font-size:16px}
+.visit-method{font-size:14px;color:var(--mute);margin-top:13px;line-height:1.38}
+#nyc-map .ctl{margin-top:13px}
+#nyc-map #map-invite{flex:1 1 0;min-width:0;font-size:16px;line-height:1.35;text-wrap:balance}
+#nyc-map #map-total{color:var(--demo)}
+#nyc-map .panel .src{grid-column:1/-1;margin-top:15px}
+@media(max-width:500px){
+  #nyc-map .ctl{column-gap:12px}
+  #nyc-map .opener{padding-inline:10px;min-width:0}
+  #nyc-map #map-invite{font-size:14px}
+}
+#nyc-map .src a{display:inline;white-space:nowrap}
+#visit-dialog{width:min(92%,670px);max-height:88dvh;overflow:hidden;padding:24px;border-radius:9px;border-color:var(--hair);box-shadow:0 13px 55px #19120633}
+#visit-dialog[open]{display:flex;flex-direction:column}
+#visit-eyebrow{color:var(--demo);letter-spacing:.055em;font:540 13px/1.35 var(--mono);text-transform:uppercase;margin-bottom:7px}
+#visit-title{font-size:clamp(23px,2.5vw,30px);line-height:1.12;overflow-wrap:anywhere}
+#visit-intro{font-size:16px;color:var(--mute);margin:12px 0 16px;line-height:1.4}
+#visit-options{min-height:0;overflow:auto;overscroll-behavior:contain;border-top:1px solid var(--ink)}
+#visit-options :focus-visible{outline-offset:-3px}
+#visit-options .alternative,.visit-records li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 6px;border-radius:0;width:100%;border:0;border-bottom:1px solid var(--hair);color:var(--ink);font-size:16px;text-align:left}
+#visit-options .alternative:hover{color:var(--ink);background:#f3eee5}
+#visit-options .alternative b{white-space:nowrap;color:#135841;font-size:14px}
+#visit-options :is(li div,.alternative span)>span{display:block;font-size:14px;color:var(--mute);margin-top:3px;font-weight:420}
+.visit-records{padding:0;list-style:none}
+.visit-records li{display:grid;grid-template-columns:26px 1.5fr 1fr;overflow-wrap:anywhere;line-height:1.32}
+.visit-records li div:last-child{font-size:14px}
+@media(max-width:1050px){
+  .visit-board{grid-template-columns:1.15fr 1fr}
+  .visit-plan{padding:12px}
+  .areas button{padding-inline:12px}
+}
+@media(max-width:890px){
+  .visit-board{grid-template-columns:1fr}
+  #route-map{height:clamp(280px,53vw,360px);min-height:0;flex:none}
+  .visit-settings{gap:6px}
+  #visit-stops .focus-stop{padding:5px 2px}
+  #visit-stops{margin-bottom:11px}
+}
+@media(max-width:730px){
+  .visit-controls{display:block;margin-bottom:6px}
+  .visit-settings{justify-content:space-between;margin-top:4px}
+  .areas{display:grid;grid-template-columns:1.16fr .94fr 1fr;gap:5px}
+  .areas button{font-size:clamp(13px,3.6vw,15px);min-width:0;padding:6px 2px;line-height:1.2}
+}
+@media(max-width:540px){
+  #visit-demo{margin-top:15px}
+  .visit-plan{padding:12px 10px 10px}
+  #visit-stops .focus-stop{gap:8px}
+  #visit-stops .swap-stop{padding:4px;font-size:13px}
+  .visit-why{gap:9px;padding:11px;min-height:80px}
+  #why-number{font-size:20px;padding-right:8px}
+  #why-title{font-size:17px}
+  #why-detail{font-size:14px}
+  .visit-badge{font-size:13px;top:10px;left:10px}
+  .itinerary-title h3{font-size:21px}
+  .itinerary-title{padding-bottom:10px}
+  .visit-records li{grid-template-columns:25px 1fr;gap:4px 10px}
+  .visit-records li div:last-child{grid-column:2}
+  #visit-dialog{padding:16px}
+  #visit-options .visit-records li div:last-child span{display:inline}
+  .visit-records li div:last-child span:before{content:" · "}
+  #visit-options .alternative,.visit-records li{padding:10px 1px}
+}
+@media(max-width:380px){
+  .areas button{letter-spacing:-.035em}
+  #visit-stops .swap-stop svg{display:none}
+  .visit-settings label{font-size:14px}
+  .itinerary-title{gap:5px}
+  #visit-length{font-size:13px;padding-inline:6px}
+}
+@media print{#visit-demo .visit-controls,#visit-demo .swap-stop,#visit-crm{display:none}}

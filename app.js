@@ -44,199 +44,138 @@
       visible.add(target);
       if (target.matches('.section') && !target.dataset.seen) {
         target.dataset.seen = 'yes';
-        fade(target, true);
+        // Anchor jumps should land on a stationary target, including the work tree.
+        if (!target.matches(':target') && !target.querySelector(':target')) fade(target, true);
       }
     }
     motion();
   });
-  for (const el of all('header,.front,.section,.walk,#intro')) {
-    if (el.matches('header,.front,.walk')) el.classList.add('moving');
+  for (const el of all('header,.front,.section,#intro')) {
+    if (el.matches('header,.front')) el.classList.add('moving');
     observer.observe(el);
   }
   calm.addEventListener('change', motion);
   document.addEventListener('visibilitychange', motion);
 
   const cards = all('[data-project]');
-  const filters = all('[data-filter]');
-  function filter(role, animate = true) {
-    filters.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === role)));
-    const shown = cards.filter(card => {
-      card.hidden = role === 'featured' ? cards.indexOf(card) >= 3 : role !== 'all' && !card.dataset.roles.split(' ').includes(role);
-      card.classList.remove('wide');
-      return !card.hidden;
-    });
-    if (shown.length % 3 === 1) shown.at(-1).classList.add('wide');
-    one('#count').textContent = shown.length + ' projects shown';
+  const roleButtons = all('#work [data-role]');
+  const projectIntro = one('#lead-proof');
+  const groups = {
+    gtm: [projectIntro.textContent],
+    ai: ['Evaluate search tools, run a live server and review agent research.', 'Compare Exa searches', '#benefits'],
+    fde: ['Adapt access rules, verify funding dates and prioritize calls for a sales team.', 'Read the approval case', '#access-case']
+  };
+  const action = one('[data-role-action]');
+  const decisions = one('#decisions');
+  const decisionRoles = one('#decision-roles', decisions);
+  const decisionButtons = roleButtons.map(button => {
+    button.setAttribute('aria-controls', 'project-list story-options decision-examples');
+    const copy = button.cloneNode(true);
+    copy.type = 'button';
+    copy.value = button.dataset.role;
+    copy.removeAttribute('data-role');
+    decisionRoles.append(copy);
+    return copy;
+  });
+  const picker = one('.story-picker', decisions);
+  const examples = all('[data-story]', picker).map(button => ({
+    button,
+    card: cards.find(card => card.dataset.project === button.dataset.story),
+    panel: document.getElementById(button.getAttribute('aria-controls'))
+  }));
+  const lastExample = new Map([['ai', 'artisan']]);
+  function selectExample(id) {
+    for (const {button, panel, card} of examples) {
+      const current = button.dataset.story === id;
+      button.setAttribute('aria-pressed', String(current));
+      panel.hidden = !current;
+      if (current) lastExample.set(card.dataset.category, id);
+    }
+  }
+  for (const {button, panel} of examples) {
+    button.onclick = () => {
+      selectExample(button.dataset.story);
+      if (location.hash.startsWith('#decision-')) history.replaceState(null, '', '#' + panel.id);
+    };
+  }
+  picker.hidden = false;
+  function showProjects(role, animate = true) {
+    const [lead, label, destination] = groups[role];
+    decisionButtons.forEach(button => button.setAttribute('aria-pressed', String(button.value === role)));
+    roleButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.role === role)));
+    for (const card of cards) card.hidden = card.dataset.category !== role;
+    for (const {button, card} of examples) button.hidden = card.hidden;
+    selectExample(lastExample.get(role) || cards.find(card => !card.hidden).dataset.project);
+    projectIntro.textContent = lead;
+    one('[data-intro-open]').hidden = !!destination;
+    action.hidden = !destination;
+    if (destination) {
+      action.textContent = label + (role === 'ai' ? ' ↑' : ' ↓');
+      action.href = destination;
+    } else action.removeAttribute('href');
     if (animate) fade(one('.projects'));
   }
-  one('.filters').hidden = false;
-  filters.forEach(b => b.onclick = () => filter(b.dataset.filter));
-  // The edition sets reading order. The Work filter can still narrow that list.
-  const editions = {
-    eval: ['Exa measures tool selection. Agentgate tests approval rules. Access Lab checks recovery after a missing confirmation.',
-      'exa agentgate accesslab nextunit preopen priormap trustline creative-intel palworld'],
-    gtm: ['Nextunit checks restaurant groups. Preopen turns permits into sales routes. Priormap checks contact data.',
-      'nextunit preopen priormap accesslab exa trustline agentgate creative-intel palworld'],
-    ops: ['Try a failed access request. See what the workflow checks before it retries.',
-      'accesslab palworld exa agentgate trustline creative-intel nextunit preopen priormap'],
-    fde: ['Change the approval policy in Temporary Access Lab and see how a pending request responds.',
-      'accesslab trustline creative-intel exa agentgate nextunit preopen priormap palworld']
-  };
-  const roleButtons = all('[data-role]');
-  const roleMenu = one('.edition select');
-  function prioritize(role) {
-    const [lead, keys] = editions[role];
-    const order = keys.split(' ');
-    roleMenu.value = role;
-    roleButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.role === role)));
-    one('#lead-proof').textContent = lead;
-    for (const [selector, key] of [
-      ['.results', el => el.dataset.result],
-      ['.benefits', el => el.hash.slice(3)],
-      ['.choices', el => el.dataset.choice],
-      ['.projects', el => el.dataset.project]
-    ]) {
-      const parent = one(selector);
-      const sorted = [...parent.children].sort((a,b) => order.indexOf(key(a)) - order.indexOf(key(b)));
-      parent.append(...sorted);
-    }
-    // Filtering and full width layout follow the screen and keyboard order.
-    cards.splice(0, cards.length, ...all('[data-project]'));
-    filter('featured', false);
-  }
-  roleButtons.forEach(b => b.onclick = () => prioritize(b.dataset.role));
-  roleMenu.onchange = () => prioritize(roleMenu.value);
-  prioritize('gtm');
+  roleButtons.forEach(button => button.onclick = () => {
+    showProjects(button.dataset.role);
+    if (location.hash.startsWith('#decision-')) history.replaceState(null, '', '#work');
+  });
+  showProjects('gtm', false);
   one('.edition').hidden = false;
+  decisionRoles.hidden = false;
+  decisionButtons.forEach(button => button.onclick = () => {
+    // The project grid above can change height. Keep the buttons in place.
+    const before = decisionRoles.getBoundingClientRect().top;
+    showProjects(button.value, false);
+    const shift = decisionRoles.getBoundingClientRect().top - before;
+    if (shift) window.scrollBy({top:shift, behavior:'instant'});
+    history.replaceState(history.state, '', '#decision-' + lastExample.get(button.value));
+  });
 
   function revealCard(hash) {
+    const decision = examples.find(example => '#' + example.panel.id === hash);
+    if (decision) {
+      lastExample.set(decision.card.dataset.category, decision.card.dataset.project);
+      showProjects(decision.card.dataset.category, false);
+      decisions.scrollIntoView({block:'start'});
+      return;
+    }
     const target = cards.find(c => '#' + c.id === hash);
     if (!target) {
       const fold = all('details[id]').find(el => '#' + el.id === hash);
       if (fold) {fold.open = true; fold.scrollIntoView(); one('summary',fold).focus({preventScroll:true});}
       return;
     }
-    if (target.hidden) filter('all', false);
+    if (target.hidden) showProjects(target.dataset.category, false);
+    selectExample(target.dataset.project);
     target.focus({preventScroll: true});
     target.scrollIntoView({block:'start'});
   }
-  all('a[href^="#p-"],a[href="#grokbot"]').forEach(link => link.onclick = () => revealCard(link.hash));
-  window.addEventListener('hashchange', () => revealCard(location.hash));
+  all('a[href^="#p-"]').forEach(link => link.onclick = () => revealCard(link.hash));
+  action.onclick = e => revealCard(e.currentTarget.hash);
+  // The tree owns case selection. On phones the story sits below the diagram.
+  function focusCase() {
+    if (!/^#team-(fieldnote|research|review)$/.test(location.hash)) return;
+    const priorFocus = document.activeElement, destination = location.hash;
+    requestAnimationFrame(() => {
+      const picker = one('#team-tree .tt-cases [aria-pressed=true]');
+      if (!picker || location.hash !== destination || document.activeElement !== priorFocus) return;
+      picker.focus({preventScroll:true});
+      if (matchMedia('(max-width:999px)').matches) picker.scrollIntoView({block:'start'});
+    });
+  }
+  all('a[href^="#team-"]').forEach(link => link.addEventListener('click', e => {
+    if (!e.defaultPrevented && !e.ctrlKey && !e.shiftKey && !e.metaKey && !e.altKey && link.hash === location.hash) focusCase();
+  }));
+  window.addEventListener('hashchange', () => {
+    revealCard(location.hash);
+    focusCase();
+  });
+  window.addEventListener('load', focusCase, {once:true});
+  if (location.hash.startsWith('#decision-')) {
+    window.addEventListener('load', () => revealCard(location.hash), {once:true});
+  }
   if (location.hash) revealCard(location.hash);
 
-  const walk = one('.walk'), steps = one('.steps'), lane = one('.lane');
-  const sales = all('[data-step][data-person]', steps);
-  const realSteps = all('[data-step]:not([data-person])', steps);
-  const scenarios = all('[data-scenario]');
-  const casesByKey = new Map(all('[data-casefile]').map(panel => [panel.dataset.casefile,panel]));
-  const permits = all('[data-permit]');
-  const filing = one('#permit-choice');
-  filing.onchange = () => permits.forEach((p,i) => p.hidden = i !== filing.selectedIndex);
-  filing.onchange();
-  const proposed = all('.action-menu button');
-  const verdicts = all('[data-verdict]');
-  function inspectAction(index) {
-    proposed.forEach((btn,i) => btn.setAttribute('aria-pressed',String(index === i)));
-    verdicts.forEach((el,i) => el.hidden = index !== i);
-  }
-  proposed.forEach((btn,i) => {
-    btn.onclick = () => inspectAction(i);
-    btn.onkeydown = e => {
-      if (!['ArrowLeft','ArrowRight','Home','End'].includes(e.key)) return;
-      e.preventDefault();
-      const n = proposed.length;
-      const next = e.key === 'Home' ? 0 : e.key === 'End' ? n-1 : (i+n+(e.key === 'ArrowRight' ? 1 : -1))%n;
-      proposed[next].focus();
-      inspectAction(next);
-    };
-  });
-  const icons = one('#team-marks').content;
-  const prevStage = one('[data-back]', walk);
-  const nextStage = one('[data-step-next]', walk);
-  const roles = {
-    Larry:'Leads the work', ChatGPT:'Helps me plan', Fable:'Assigns tasks',
-    Grok:'Researches X', Astra:'Builds and fixes', Opus:'Reviews work'
-  };
-  const menu = one('.examples'), summary = one('summary',menu);
-  const picker = one('.stage-pick select');
-  let current, stage = 0, owners;
-  function showStage(to) {
-    stage = Math.max(0, Math.min(current.length - 1, to));
-    current.forEach((step,i) => step.hidden = i !== stage);
-    for (const button of lane.children) {
-      if (button.dataset.owner === owners[stage]) button.setAttribute('aria-current','step');
-      else button.removeAttribute('aria-current');
-    }
-    picker.selectedIndex = stage;
-    one('.stage-pick span').textContent = 'Step ' + (stage + 1) + ' of ' + current.length;
-    prevStage.disabled = stage === 0;
-    nextStage.textContent = stage === current.length - 1 ? 'Start over' : 'Next · ' + owners[stage + 1];
-    if (document.activeElement === prevStage && prevStage.disabled) nextStage.focus({preventScroll:true});
-  }
-  function scenario(button) {
-    const key = button.dataset.scenario;
-    const real = key === 'real';
-    scenarios.forEach(b => b.setAttribute('aria-pressed', String(button === b)));
-    one('b',summary).textContent = button.textContent;
-    menu.open = false;
-    const project = casesByKey.get(key);
-    walk.hidden = Boolean(project);
-    for (const panel of casesByKey.values()) panel.hidden = panel !== project;
-    one('.sim-label').hidden = key !== 'sales';
-    const dek = one('#team .dek');
-    dek.hidden = Boolean(project);
-    if (project) return;
-    current = real ? realSteps : sales;
-    dek.textContent = real ?
-      'A tool for assigning build jobs passed its first 13 tests. An independent AI reviewer found two faults when jobs overlapped.' : salesIntro;
-    lane.classList.toggle('four',real);
-    steps.replaceChildren(...current);
-    owners = current.map(step => step.dataset.person || step.dataset.reviewer);
-    picker.replaceChildren(...current.map((step,i) => {
-      const title = one('h3',step).textContent;
-      return new Option((i+1) + '. ' + title, String(i));
-    }));
-    lane.replaceChildren(...[...new Set(owners)].map(name => {
-      const member = document.createElement('button');
-      const label = document.createElement('b'), role = document.createElement('span');
-      member.dataset.owner = name;
-      label.textContent = name;
-      role.textContent = roles[name];
-      member.append(one('[data-icon="' + name + '"] svg', icons).cloneNode(true), label, role);
-      member.onclick = () => {
-        const later = owners.indexOf(name,stage+1);
-        showStage(later === -1 ? owners.indexOf(name) : later);
-      };
-      return member;
-    }));
-    showStage(0);
-  }
-  const salesIntro = 'In this fictional exercise, a sales team wants to find companies looking for help with AI automation.';
-  menu.hidden = lane.hidden = one('.step-head',walk).hidden = one('.transport',walk).hidden = false;
-  picker.onchange = () => showStage(picker.selectedIndex);
-  scenarios.forEach(button => button.onclick = () => {scenario(button);summary.focus({preventScroll:true});});
-  menu.addEventListener('keydown', e => {
-    if (e.key === 'Escape') {menu.open = false; summary.focus();}
-  });
-  document.addEventListener('click', e => {if (menu.open && !menu.contains(e.target)) menu.open = false;});
-  menu.addEventListener('focusout', e => {
-    if (e.relatedTarget && !menu.contains(e.relatedTarget)) menu.open = false;
-  });
-  prevStage.onclick = () => showStage(stage - 1);
-  nextStage.onclick = () => showStage((stage + 1) % current.length);
-  walk.addEventListener('keydown', e => {
-    if (e.target === picker || !['ArrowLeft','ArrowRight','Home','End'].includes(e.key)) return;
-    e.preventDefault();
-    showStage(e.key === 'Home' ? 0 : e.key === 'End' ? current.length - 1 : stage + (e.key === 'ArrowRight' ? 1 : -1));
-    if (lane.contains(e.target)) one('[aria-current]',lane).focus();
-  });
-  scenario(one('[data-real]'));
-  all('[data-stage]').forEach(b => b.onclick = () => {
-    scenario(one('[data-real]'));
-    showStage(Number(b.dataset.stage));
-    one('[aria-current]',lane).focus({preventScroll:true});
-    walk.scrollIntoView({block:'center'});
-  });
   const slides = all('.slides > div', intro);
   const cases = all('[data-case]', intro);
   const back = one('[data-back]', intro), next = one('[data-next]', intro);
@@ -285,6 +224,35 @@
       status.textContent = 'Text selected. Use Copy in your browser.';
     }
   }
+  all('.copy-address').forEach(button => {
+    const wrap = button.parentElement;
+    const address = one('span', button);
+    const status = one('.address-status', wrap);
+    let timeout;
+    button.hidden = false;
+    one('.address-fallback', wrap).hidden = true;
+    button.onclick = async () => {
+      clearTimeout(timeout);
+      await copy(address, status, 'Address copied');
+      timeout = setTimeout(() => { status.textContent = ''; }, 3200);
+    };
+  });
+  // These examples run entirely on the page and never read or send mail.
+  const inboxSteps = all('#inbox-flow p');
+  const inboxExamples = {
+    role: inboxSteps.map(p => p.textContent),
+    challenge: [
+      'When a sales rep is away, leads sit in their inbox. Could you help us route those messages?',
+      'Thanks for the details. I’m Larry’s Grok Bot. I’ve received your question about lead routing.',
+      'Sales replies need a backup owner. Ask how the team tracks availability and assigns accounts.'
+    ]
+  };
+  const exampleButtons = all('[data-inbox]');
+  one('.inbox-choice').hidden = false;
+  exampleButtons.forEach(button => button.onclick = () => {
+    exampleButtons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    inboxSteps.forEach((p, i) => { p.textContent = inboxExamples[button.dataset.inbox][i]; });
+  });
   all('.doors form').forEach((form,i) => {
     const preview = form.nextElementSibling;
     const body = one('.body', preview), draft = one('[data-draft]', preview);
@@ -316,7 +284,7 @@
     });
     one('[data-copy]', preview).onclick = () => copy(body, status, 'Email copied.');
   });
-  // Print all steps of the selected example.
+  // Include closed notes when printing.
   let prior;
   window.addEventListener('beforeprint', () => {
     prior = all('details:not([open])');
