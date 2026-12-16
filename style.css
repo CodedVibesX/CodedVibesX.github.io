@@ -295,27 +295,27 @@ progress{width:100%;height:6px;margin:14px 0;accent-color:var(--ink);flex:none}
 
 /* Deck coordinates in the 1100 by 550 illustration. */
 @keyframes rails{
-  0.00%{opacity:0;transform:translate(1180px,117.6px) skewY(-23.75deg) scale(1.18)}
-  3.75%{opacity:1;transform:translate(1100px,152.8px) skewY(-23.75deg) scale(1.1)}
-  8.85%{opacity:1;transform:translate(1000px,196.8px) skewY(-23.75deg) scale(1)}
-  14.49%{opacity:1;transform:translate(900px,240.8px) skewY(-23.75deg) scale(0.9)}
-  20.12%{opacity:1;transform:translate(810px,280.4px) skewY(-23.75deg) scale(0.81)}
-  23.11%{opacity:1;transform:translate(766px,299.8px) skewY(-23.75deg) scale(0.766)}
-  29.00%{opacity:1;transform:translate(686px,325.0px) skewY(-19.8deg) scale(0.686)}
-  34.41%{opacity:1;transform:translate(620px,348.8px) skewY(-19.8deg) scale(0.62)}
-  40.82%{opacity:1;transform:translate(550px,374.0px) skewY(-19.8deg) scale(0.55)}
-  47.55%{opacity:1;transform:translate(485px,397.4px) skewY(-19.8deg) scale(0.485)}
-  54.61%{opacity:1;transform:translate(425px,419.0px) skewY(-19.8deg) scale(0.425)}
-  62.02%{opacity:1;transform:translate(370px,438.8px) skewY(-19.8deg) scale(0.37)}
-  68.14%{opacity:1;transform:translate(330px,455.4px) skewY(-22.3deg) scale(0.33)}
-  75.05%{opacity:1;transform:translate(290px,471.8px) skewY(-22.3deg) scale(0.29)}
-  79.47%{opacity:0;transform:translate(267px,481.2px) skewY(-22.3deg) scale(0.267)}
-  100%{opacity:0;transform:translate(250px,490px) scale(.25)}
+  0.0000%{opacity:0;transform:translate(1180px,117.6px) skewY(-23.75deg) scale(1.18)}
+  1.7188%{opacity:1;transform:translate(1100px,152.8px) skewY(-23.75deg) scale(1.1)}
+  4.0562%{opacity:1;transform:translate(1000px,196.8px) skewY(-23.75deg) scale(1)}
+  6.6413%{opacity:1;transform:translate(900px,240.8px) skewY(-23.75deg) scale(0.9)}
+  9.2217%{opacity:1;transform:translate(810px,280.4px) skewY(-23.75deg) scale(0.81)}
+  10.5921%{opacity:1;transform:translate(766px,299.8px) skewY(-23.75deg) scale(0.766)}
+  13.2917%{opacity:1;transform:translate(686px,325.0px) skewY(-19.8deg) scale(0.686)}
+  15.7713%{opacity:1;transform:translate(620px,348.8px) skewY(-19.8deg) scale(0.62)}
+  18.7092%{opacity:1;transform:translate(550px,374.0px) skewY(-19.8deg) scale(0.55)}
+  21.7937%{opacity:1;transform:translate(485px,397.4px) skewY(-19.8deg) scale(0.485)}
+  25.0296%{opacity:1;transform:translate(425px,419.0px) skewY(-19.8deg) scale(0.425)}
+  28.4258%{opacity:1;transform:translate(370px,438.8px) skewY(-19.8deg) scale(0.37)}
+  31.2308%{opacity:1;transform:translate(330px,455.4px) skewY(-22.3deg) scale(0.33)}
+  34.3979%{opacity:1;transform:translate(290px,471.8px) skewY(-22.3deg) scale(0.29)}
+  36.4237%{opacity:0;transform:translate(267px,481.2px) skewY(-22.3deg) scale(0.267)}
+  45.8333%{opacity:0;transform:translate(250px,490px) scale(.25)}
 }
 @keyframes pass{from{transform:scaleX(0)}}
 @media(prefers-reduced-motion:no-preference){
 
-  .moving .car{animation:rails 11s linear var(--delay) infinite}
+  .moving .car{animation:rails 24s linear var(--delay) infinite}
   .moving:not(.onscreen) .car,.moving:not(.onscreen) .active:after{animation-play-state:paused}
 }
 @media(prefers-reduced-motion:reduce),print{

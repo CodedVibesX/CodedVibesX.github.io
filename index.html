@@ -2,6 +2,98 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>
+// Start while the first HTML arrives, before page scripts, pictures or styles.
+(() => {
+  const track = new Audio();
+  track.volume = 0.02;
+  track.preload = 'auto';
+  track.loop = true;
+  const sources = track.canPlayType('audio/ogg; codecs="opus"')
+    ? ['city-420.ogg', 'city-420.mp3'] : ['city-420.mp3'];
+  let source = 0, wanted = true, playing = false, version = 0, wave;
+  function paint(active) {
+    playing = active;
+    if (!wave) return;
+    wave.setAttribute('aria-pressed', String(active));
+    wave.setAttribute('aria-label', active ? 'Pause city sounds' : 'Play city sounds');
+  }
+  function play() {
+    if (document.hidden || !wanted || !track.paused) return;
+    const attempt = ++version;
+    track.play().catch(error => {
+      if (attempt !== version) return;
+      paint(false);
+      // Only a real media failure warrants a different file. Respect permission denials.
+      if (error.name === 'NotAllowedError') track.autoplay = false;
+    });
+  }
+  function pause() {
+    ++version;
+    track.autoplay = false;
+    track.pause();
+    paint(false);
+  }
+  function load() {
+    ++version;
+    track.autoplay = wanted && !document.hidden;
+    track.src = sources[source];
+    track.load();
+    play();
+  }
+  track.onplaying = () => {
+    if (document.hidden || !wanted) pause();
+    else paint(true);
+  };
+  track.onwaiting = track.onpause = () => paint(false);
+  track.onerror = () => {
+    paint(false);
+    if (source + 1 < sources.length) {
+      source++;
+      load();
+    }
+  };
+  document.addEventListener('DOMContentLoaded', () => {
+    wave = document.getElementById('audioNY');
+    paint(playing);
+  }, {once: true});
+  function firstInput(e) {
+    if (!wanted || !e.isTrusted || e.target.closest?.('#audioNY') ||
+        e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.type === 'keydown' && ['Tab','Escape','Shift','Control','Meta','Alt'].includes(e.key)) return;
+    if (e.type === 'pointerdown' && e.pointerType !== 'mouse') return;
+    if (e.type === 'pointerup' && e.pointerType === 'mouse') return;
+    play();
+  }
+  for (const event of ['pointerdown','pointerup','touchend','keydown','click']) {
+    document.addEventListener(event, firstInput, {capture:true, passive:true});
+  }
+  document.addEventListener('click', e => {
+    if (!e.target.closest?.('#audioNY')) return;
+    if (track.error) {
+      wanted = true;
+      source = 0;
+      load();
+    } else if (track.paused) {
+      wanted = true;
+      play();
+    } else {
+      wanted = false;
+      pause();
+    }
+  });
+  function scrollStart() {
+    if (window.scrollY <= 0) return;
+    window.removeEventListener('scroll', scrollStart);
+    play();
+  }
+  window.addEventListener('scroll', scrollStart, {passive:true});
+  document.addEventListener('visibilitychange', () => document.hidden ? pause() : play());
+  window.addEventListener('pagehide', pause);
+  window.addEventListener('pageshow', e => { if (e.persisted) play(); });
+  load();
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Larry | GTM Engineering, AI Operations, Forward Deployed Engineering</title>
 <link rel="canonical" href="https://codedvibesx.github.io/">
@@ -19,7 +111,7 @@
 <meta name="theme-color" content="#faf9f5">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath stroke='%23c42c18' stroke-width='3' fill='none' d='M0 17h7l5-12 6 22 5-15 3 5h6'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="map/map.css">
-<link rel="stylesheet" href="style.css?v=nav25">
+<link rel="stylesheet" href="style.css?v=ny26">
 <link rel="stylesheet" href="map/visits.css?v=visits2">
 <link rel="stylesheet" href="team-tree.css?v=models13">
 <link rel="stylesheet" href="skills-chart.css?v=skills14">
@@ -33,13 +125,13 @@
 <script src="map/brooklyn.js" defer></script>
 <script src="map/route-view.js?v=visits1" defer></script>
 <script src="map/visits.js?v=visits2" defer></script>
-</head>
+<script defer src="brooklyn.js?v=ink6"></script><link rel="stylesheet" href="sound.css"></head>
 <body id="top">
 <header>
   <div class="wrap mast">
     <a href="#top" class="brand"><span class="wordmark">CodedVibes</span></a>
     <div class="date">Brooklyn <time id="ny-clock" title="New York time"></time></div>
-    <nav aria-label="Main"><a href="#work">Work</a><a href="#team-tree">How I Work</a><a href="#skills">Skills</a><a href="#contact">Contact</a><a href="https://x.com/CodedVibes" aria-label="Larry on X"><svg aria-hidden="true" class="mark x" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="13" height="13"><path fill="currentColor" d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.22-6.82-5.96 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23Zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64Z"/></svg></a></nav>
+    <nav aria-label="Main"><a href="#work">Work</a><a href="#team-tree">How I Work</a><a href="#skills">Skills</a><a href="#contact">Contact</a><a href="https://x.com/CodedVibes" aria-label="Larry on X"><svg aria-hidden="true" class="mark x" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="13" height="13"><path fill="currentColor" d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.22-6.82-5.96 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23Zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64Z"/></svg></a><button type="button" id="audioNY" aria-label="Play city sounds" aria-pressed="false"><i></i><i></i><i></i><i></i><i></i></button></nav>
   </div>
 </header>
 <main>
@@ -48,8 +140,8 @@
     <div class="wrap lead">
     <h1 id="name">Larry</h1>
     <div class="target">GTM Engineering <span>·</span> AI Operations<br>Forward Deployed Engineering</div>
-    <p class="intro-job">I’m an <strong>NYC first responder and 911 EMT</strong>.</p>
-    <p><strong>Why choose one lane when I can orchestrate all three?</strong><br>I run specialized AI agents in parallel to <a class="inline-demo" href="#p-fieldnote">automate sales workflows</a>, <a class="inline-demo" href="#p-exa">evaluate AI systems</a>, and <a class="inline-demo" href="#p-accesslab">tailor tools</a> to each team’s needs.</p>
+    <p class="intro-job">I'm a <strong>911 First Responder EMT</strong> that manages Ai Agents on the side.</p>
+    <p>I <a class="inline-demo" href="#p-fieldnote">automate sales workflows</a>, <a class="inline-demo" href="#p-exa">evaluate AI systems</a>, and <a class="inline-demo" href="#p-accesslab">build access controls</a> for teams.</p>
     <p class="seeking">Seeking full time work · New York or remote</p>
     <a class="direct" href="mailto:codedvibesx@gmail.com">codedvibesx@gmail.com ↗</a>
     <div class="cta"><a class="btn demo" href="#work">View work ↓</a><a class="btn code" href="Larry-Resume.pdf?v=cd849b6e08f3" download>Download résumé ↓</a></div>
@@ -62,12 +154,16 @@
           <clipPath id="deck-openings">
             <path d="M292 390H352V490H292Z M373 278H687L681 365H373Z M373 365H681V466H373Z M768 78H1100V323H768Z"/>
           </clipPath>
-          <g id="coach">
-            <rect x="-52" y="-30" width="104" height="27" rx="4" fill="#f7f3e7" stroke="#171612" stroke-width="2"/>
-            <path fill="#171612" d="M-47-24h12v10h-12zM-18-24h10v10h-10zM-5-24H5v10H-5zM8-24h10v10H8zM35-24h12v10H35zM-50-5H50V0H-50z"/>
-            <path fill="#bc2e1a" d="M-51-12H51v4H-51zM-32-25h11v21h-11zM21-25h11v21H21z"/>
-            <path fill="#211f19" d="M-30-23h7v8h-7zM23-23h7v8h-7z"/>
-          </g>
+          <linearGradient id="steel" x2="0" y2="1"><stop stop-color="#858987"/><stop offset=".19" stop-color="#f9f8ee"/><stop offset=".67" stop-color="#bdbfbb"/><stop offset=".84" stop-color="#e0dfd8"/><stop offset="1" stop-color="#858b8c"/></linearGradient>
+<g id="coach">
+<rect x="-52" y="-30" width="104" height="27" rx="4" fill="url(#steel)" stroke="#181818" stroke-width="2"/>
+<path d="M-50-5H50V0H-50ZM-51-24H51v11H-51Z" fill="#18202a"/>
+<path d="M-49-10H49" stroke="#203a62" stroke-width="3"/>
+<path id="nxDoor" d="M-38-25h12v21h-12zM-6-25H6v21H-6zM26-25h12v21H26z" stroke="#484d51" fill="#c6c9c8"/>
+<path d="M-36-23v10m7-10v10m25-10v10m7-10v10m25-10v10m7-10v10" stroke="#24282a" stroke-width="4"/>
+<path d="M-16-24v11m32-11v11M-32-25v21M0-25v21M32-25v21" stroke="#757876" stroke-width="1.5"/>
+<circle cx="-45" cy="-19" r="4.5" fill="#f47225"/><circle cx="-48" cy="-8" r="2" fill="#fff2b0"/>
+</g>
         </defs>
         <g clip-path="url(#deck-openings)">
           <use class="car" href="#coach" style="--delay:-4.15s"/>
