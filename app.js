@@ -62,7 +62,7 @@
   const projectIntro = one('#lead-proof');
   const groups = {
     gtm: [projectIntro.textContent],
-    ai: ['Check AI decisions, evaluate search tools and review agent research.', 'See the Silna sample', '#p-silna'],
+    ai: ['Check AI decisions, evaluate search tools and review agent research.', 'See the Silna test', '#decision-silna'],
     fde: ['Adapt access rules, verify funding dates and prioritize calls for a sales team.', 'Read the approval case', '#access-case']
   };
   const action = one('[data-role-action]');
@@ -83,7 +83,7 @@
     card: cards.find(card => card.dataset.project === button.dataset.story),
     panel: document.getElementById(button.getAttribute('aria-controls'))
   }));
-  const lastExample = new Map([['ai', 'artisan']]);
+  const lastExample = new Map([['ai', 'silna']]);
   function selectExample(id) {
     for (const {button, panel, card} of examples) {
       const current = button.dataset.story === id;
@@ -106,18 +106,19 @@
     for (const card of cards) card.hidden = card.dataset.category !== role;
     for (const {button, card} of examples) button.hidden = card.hidden;
     selectExample(lastExample.get(role) || cards.find(card => !card.hidden).dataset.project);
+    picker.dataset.category = role;
     projectIntro.textContent = lead;
     one('[data-intro-open]').hidden = !!destination;
     action.hidden = !destination;
     if (destination) {
-      action.textContent = label + (role === 'ai' ? ' ↑' : ' ↓');
+      action.textContent = label + ' ↓';
       action.href = destination;
     } else action.removeAttribute('href');
     if (animate) fade(one('.projects'));
   }
   roleButtons.forEach(button => button.onclick = () => {
     showProjects(button.dataset.role);
-    if (location.hash.startsWith('#decision-')) history.replaceState(null, '', '#work');
+    if (/^#(?:decision-|p-)/.test(location.hash)) history.replaceState(null, '', '#work');
   });
   showProjects('gtm', false);
   one('.edition').hidden = false;
@@ -154,7 +155,7 @@
   action.onclick = e => revealCard(e.currentTarget.hash);
   // The tree owns case selection. On phones the story sits below the diagram.
   function focusCase() {
-    if (!/^#team-(fieldnote|research|review)$/.test(location.hash)) return;
+    if (!/^#team-(workflow|silna|fieldnote|research|review)$/.test(location.hash)) return;
     const priorFocus = document.activeElement, destination = location.hash;
     requestAnimationFrame(() => {
       const picker = one('#team-tree .tt-cases [aria-pressed=true]');

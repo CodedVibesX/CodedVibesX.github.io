@@ -111,15 +111,18 @@
 <meta name="theme-color" content="#faf9f5">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath stroke='%23c42c18' stroke-width='3' fill='none' d='M0 17h7l5-12 6 22 5-15 3 5h6'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="map/map.css">
-<link rel="stylesheet" href="style.css?v=ny27">
+<link rel="stylesheet" href="style.css?v=ny28">
 <link rel="stylesheet" href="map/visits.css?v=visits2">
-<link rel="stylesheet" href="team-tree.css?v=models13">
-<link rel="stylesheet" href="skills-chart.css?v=skills14">
+<link rel="stylesheet" href="team-tree.css?v=roles15">
+<link rel="stylesheet" href="skills-chart.css?v=skills15">
+<link rel="stylesheet" href="case-reader.css?v=1">
+<link rel="stylesheet" href="reading-line.css?v=1">
+<script src="case-reader.js?v=1" defer></script>
 <noscript><style>.doors form,[data-copy-question]{display:none}</style></noscript>
-<script src="app.js?v=nav25" defer></script>
-<script src="team-tree.js?v=models13" defer></script>
-<script src="data/skills-evidence.js?v=selected6" defer></script>
-<script src="skills-chart.js?v=skills14" defer></script>
+<script src="app.js?v=nav27" defer></script>
+<script src="team-tree.js?v=roles15" defer></script>
+<script src="data/skills-evidence.js?v=selected7" defer></script>
+<script src="skills-chart.js?v=skills15" defer></script>
 <script src="map/food.js" defer></script>
 <script src="map/map.js?v=visits2" defer></script>
 <script src="map/brooklyn.js" defer></script>
@@ -141,7 +144,7 @@
     <h1 id="name">Larry</h1>
     <div class="target">GTM Engineering <span>·</span> AI Operations<br>Forward Deployed Engineering</div>
     <p class="intro-job">I'm a <strong>911 First Responder EMT</strong> that manages Ai Agents on the side.</p>
-    <p>I <a class="inline-demo" href="#p-fieldnote">automate sales workflows</a>, <a class="inline-demo" href="#p-exa">evaluate AI systems</a>, and <a class="inline-demo" href="#p-accesslab">build access controls</a> for teams.</p>
+    <p>I <a class="inline-demo" href="#p-fieldnote">automate sales workflows</a>, <a class="inline-demo" href="#p-silna">evaluate AI systems</a>, and <a class="inline-demo" href="#p-accesslab">build access controls</a> for teams.</p>
     <p class="seeking">Seeking full time work · New York or remote</p>
     <a class="direct" href="mailto:codedvibesx@gmail.com">codedvibesx@gmail.com ↗</a>
     <div class="cta"><a class="btn demo" href="#work">View work ↓</a><a class="btn code" href="Larry-Resume.pdf?v=70f155d33494" download>Download résumé ↓</a></div>
@@ -176,6 +179,48 @@
   </div>
   <div class="wrap">
 
+<button id="case-invite" type="button" aria-haspopup="dialog" aria-controls="case-reader" hidden>
+  <svg class="qr-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.6L17.3 12 9 17.4Z" fill="currentColor"/></svg>
+  <span class="qr-intro">Try a case</span>
+  <span class="qr-hook">A buyer says stop. Can the system still book a meeting?</span>
+  <span class="qr-go" aria-hidden="true">→</span>
+</button>
+<dialog id="case-reader" aria-labelledby="qr-question" aria-describedby="qr-disclosure">
+  <div class="qr-chrome">
+  <div class="qr-head">
+    <span id="qr-disclosure">Interactive replay · Simulated data</span>
+    <button class="qr-close" type="button" aria-label="Close replay" autofocus><svg viewBox="0 0 24 24" class="qr-stroke" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+  </div>
+    <div class="qr-options" role="group" aria-label="Choose a case">
+      <button type="button" data-storycase="fieldnote">Fieldnote</button>
+      <button type="button" data-storycase="silna">Silna</button>
+      <button type="button" data-storycase="accesslab">Access Lab</button>
+    </div>
+  </div>
+  <div class="qr-body">
+    <div class="qr-role"></div>
+    <h2 id="qr-question"></h2>
+    <div class="qr-record">
+      <div class="qr-caption">
+        <svg class="qr-stroke" viewBox="0 0 24 24" aria-hidden="true"><path class="qr-icon"/></svg>
+        <b class="qr-sheet"></b><span class="qr-ref"></span>
+      </div>
+      <dl class="qr-rows"></dl>
+      <dl class="qr-last"><dt class="qr-field"></dt><dd><svg class="qr-stroke" viewBox="0 0 24 24" aria-hidden="true"><path class="qr-alert" d="M12 3 2 21h20z M12 10v4m0 3v.2"/><path class="qr-check" d="M4 12l5 5L20 6"/><g class="qr-clock"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></svg><span class="qr-value"></span></dd></dl>
+    </div>
+    <div class="qr-state">
+      <b class="qr-current"></b>
+      <button type="button" class="qr-toggle">
+        <span class="qr-toggle-copy"></span><svg class="qr-stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+      </button>
+    </div>
+    <div class="qr-explanation"></div>
+    <div class="qr-links">
+      <a class="qr-demo">Full demo ↗</a><a class="qr-test">See test ↗</a><a class="qr-code">Code ↗</a>
+    </div>
+    <div class="qr-announce" role="status" aria-atomic="true"></div>
+  </div>
+</dialog>
 <div class="results" aria-label="Project results">
   <a class="result" href="#p-fieldnote"><h2>Fieldnote ↗</h2><b>71</b><p>tests after review</p></a>
   <a class="result" href="#p-exa"><h2>Exa ↗</h2><b>5,640</b><p>runs in the full study</p></a>
@@ -192,18 +237,6 @@
     <p>With the official plugin, <strong>13 of 66</strong> first searches called Exa alongside built in search. With a project instruction, <strong>50 of 72</strong> called Exa alone.</p>
     <p class="fine">One evening, 24 questions repeated three times per setup. Six runs without the instruction skipped search. These rates count first searches that included Exa. Answers were not graded.</p>
     <div class="read"><a href="https://codedvibesx.github.io/exa-agentsearch/">See the demo ↗</a><a href="https://github.com/CodedVibesX/exa-agentsearch/blob/main/RESULTS.md#L310-L316">Compare the counts ↗</a><a href="https://github.com/CodedVibesX/exa-agentsearch/blob/main/METHOD.md#L100">Read the method ↗</a></div>
-    </div>
-  </section>
-  <section class="scoop silna" id="p-silna" aria-labelledby="silna-title">
-    <a class="silna-image" href="https://codedvibes.si/approval-still-good/" aria-label="Try the approval review with a fictional letter">
-      <img src="img/demos/approval.png" width="1280" height="950" loading="lazy" alt="The AI recorded April 4, but the letter shows a handwritten correction to February 28.">
-    </a>
-    <div>
-      <div class="slug">Silna Health &nbsp; / &nbsp; Independent demo</div>
-      <h2 id="silna-title">Two dates. Can the April visit go ahead?</h2>
-      <p>In one test, the AI noticed a handwritten correction but saved the printed date. This demo recreates the mistake. Read the letter, replay a simulated call to the insurer and see which visits change.</p>
-      <p class="fine">In a separate test, each of two AI models incorrectly cleared <strong>3 of 9</strong> fictional visits. With three lines added to the instructions, that fell to <strong>0 of 9</strong> for both models on the same cases.</p>
-      <div class="read"><a href="https://codedvibes.si/approval-still-good/">Try the demo ↗</a><a href="https://codedvibes.si/approval-still-good/#deployment">See the test ↗</a><a href="https://github.com/CodedVibesX/approval-still-good">View code ↗</a></div>
     </div>
   </section>
   <aside class="byline"><b>Decisions under pressure</b><p>On a 911 call, I give clear directions and check the facts. I bring that same habit to reviewing an agent’s work.</p></aside>
@@ -287,6 +320,26 @@
       <div class="sources">
         <div class="actions"><a class="btn demo" href="https://codedvibesx.github.io/preopen/" aria-label="Open the demo for Preopen"><span class="long-demo">Open the demo</span><span class="short-demo">Demo</span><svg class="go" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="btn code" aria-label="Code for Preopen" href="https://github.com/CodedVibesX/preopen">Code<svg class="go" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
 <div class="proof" aria-label="Evidence for Preopen"><a data-evidence="demo" href="https://codedvibesx.github.io/preopen/">Demo</a><a data-evidence="data" href="https://github.com/CodedVibesX/preopen/blob/main/docs/sample_hubspot_import.csv">Sample export</a><a data-evidence="tests" href="https://github.com/CodedVibesX/preopen/actions">Tests</a><a href="https://github.com/CodedVibesX/preopen/blob/main/README.md#L15-L37">City data</a></div>
+      </div>
+    </article>
+    <article data-project="silna" id="p-silna" tabindex="-1" data-category="ai" aria-labelledby="silna-title">
+      <div class="title"><span class="tag">AI Operations &nbsp; / &nbsp; Silna Health &nbsp; / &nbsp; Independent demo</span><h3 id="silna-title">Is this approval still good?</h3></div>
+      <a class="silna-image" href="https://codedvibes.si/approval-still-good/" aria-label="Try the fictional April visit">
+        <img src="img/demos/approval.png" width="1280" height="950" loading="lazy" alt="The AI saved April 4. The handwritten correction says February 28. The April 1 visit needs a call.">
+      </a>
+      <div class="story">
+        <h4>The AI spotted a correction and still saved the wrong date.</h4>
+        <p>Can a clinic rely on that approval for an April 1 visit? Compare the two dates on a fictional letter, replay the insurer’s answer and see which visits change.</p>
+        <p class="rule"><strong>My rule</strong>When a missing fact could change the answer, show the exact question the clinic needs to ask.</p>
+      </div>
+      <div class="sources">
+        <div class="actions"><a class="btn demo" href="https://codedvibes.si/approval-still-good/" aria-label="Open the demo for the Silna work sample"><span class="long-demo">Open the demo</span><span class="short-demo">Demo</span><svg class="go" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="btn code" aria-label="Code for the Silna work sample" href="https://github.com/CodedVibesX/approval-still-good">Code<svg class="go" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+        <div class="proof" aria-label="Evidence for the Silna work sample">
+          <a data-evidence="data" href="https://codedvibes.si/approval-still-good/#deployment">AI results ↗</a>
+          <a data-evidence="tests" href="https://github.com/CodedVibesX/approval-still-good/blob/main/test/fix-evaluation.test.mjs">Tests ↗</a>
+          <a data-evidence="review" href="https://github.com/CodedVibesX/approval-still-good/blob/main/METHOD.md">Method ↗</a>
+          <a href="#decision-silna">My decision ↓</a>
+        </div>
       </div>
     </article>
     <article data-project="exa" id="p-exa" tabindex="-1" data-category="ai">
@@ -403,6 +456,10 @@
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 7a2.5 2.5 0 1 0 0-5 2.5 2.5 0 1 0 0 5 M6 7h10a3 3 0 1 1 0 6H7a3 3 0 1 0 0 6h10 M18 21a2 2 0 1 0 0-4 2 2 0 1 0 0 4"/></svg>
         <span><strong>Plan field visits</strong>Preopen</span>
       </button>
+      <button type="button" data-story="silna" aria-pressed="false" aria-controls="decision-silna">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></svg>
+        <span><strong>Check an approval</strong>Silna Health</span>
+      </button>
       <button type="button" data-story="exa" aria-pressed="false" aria-controls="decision-exa">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M15 15l6 6 M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M7 10l2 2 4-4"/></svg>
         <span><strong>Evaluate AI tools</strong>Exa Agent Search</span>
@@ -455,6 +512,15 @@
           <li><h4>Result</h4><p>Preopen grouped <strong>1,825 stops</strong> into 92 planned walks. The routes still need a field check.</p></li>
         </ol>
         <div class="decision-links"><a href="#p-preopen">Preopen ↑</a><a href="https://github.com/CodedVibesX/preopen/actions">See the test runs ↗</a></div>
+      </section>
+      <section id="decision-silna" data-choice="silna" aria-label="Silna Health sample decision">
+        <h3>When does the visit count reset?</h3>
+        <ol>
+          <li><h4>Problem</h4><p>In a separate test, two AI models treated the date coverage began as proof that a patient’s yearly visit count had reset.</p></li>
+          <li><h4>My decision</h4><p>I wanted the clinic to know when to ask the insurer. The team added three instructions together and retested both models on the same fictional letters.</p></li>
+          <li><h4>Result</h4><p>Each model went from <strong>3 incorrect approvals in 9 cases to 0 in 9</strong>. This small test tells us what changed on those letters. Real clinic outcomes are unknown.</p></li>
+        </ol>
+        <div class="decision-links"><a href="#p-silna">Silna sample ↑</a><a href="https://codedvibes.si/approval-still-good/#deployment">Compare the answers ↗</a><a href="#team-silna">Follow the build ↓</a></div>
       </section>
       <section id="decision-exa" data-choice="exa" aria-label="Exa Agent Search decision">
         <h3>Inside Exa Agent Search</h3>
@@ -603,22 +669,23 @@
   </section>
 
 <section class="wrap section" id="team">
-  <div class="headline"><div class="slug">04 &nbsp; / &nbsp; The AI team</div><h2>How I Work and Direct the Team</h2></div>
-  <p class="dek">I set the goals, direct the work and decide what ships. The agents write and test the code.</p>
-  <p class="steering">I built a dashboard to follow each agent’s progress. My voice agent brings me questions and relays my corrections while the team works.</p>
+  <div class="headline"><div class="slug">04 &nbsp; / &nbsp; The AI team</div><h2>How I Direct AI Agents</h2></div>
+  <p class="dek">I set the goal with the team, agree on a test and decide what to share. Agents write and test the code.</p>
+  <p class="steering">I use the same six stages for research, software and operations. Claude Opus 5.6 coordinates the work. GPT 6.3 Astra turns the findings into a report, a process or a working tool.</p>
   <div class="case-targets">
-    <span id="team-fieldnote"></span><span id="team-research"></span><span id="team-review"></span>
+    <span id="team-workflow"></span><span id="team-silna"></span><span id="team-fieldnote"></span><span id="team-research"></span><span id="team-review"></span>
   </div>
   <div id="team-tree" data-layout="a" tabindex="-1" role="region" aria-label="How I Work"></div>
   <div class="case-fallback">
-    <p class="legend">My account of the reviews comes from private records. The two public samples show the fixes.</p>
+    <p class="legend">Opus 5.6 coordinates. Astra 6.3 builds. Separate reviewers check sources, behavior and privacy before I decide whether to publish.</p>
+    <p><strong>Silna Health.</strong> Two models confused the start of coverage with a reset of the yearly visit count. <a href="https://codedvibes.si/approval-still-good/#deployment">Compare the results on fictional cases</a>.</p>
     <p><strong>Fieldnote.</strong> Reviewers found that the first version let a late stop slip through. The <a href="https://github.com/CodedVibesX/fieldnote/blob/main/test_recovery.py#L390-L407">public test</a> checks both message orders.</p>
     <p><strong>Research site.</strong> One quote made a 46% finding look like 1%. The <a href="https://codedvibesx.github.io/qualitate-concept/">independent study</a> uses invented interviews.</p>
   <details class="fold review-fallback">
     <summary>My account of the build review</summary>
     <p class="legend">I kept the job logs private. These are my notes on the three rounds of review.</p>
       <div data-step data-reviewer="Larry"><span class="tag">Build review &nbsp; / &nbsp; 1 of 7</span><h3>Larry <span>/</span> Set the rule</h3><p>I wanted to send build jobs to a coding agent from a second vendor. I required a different model to review each build before release.</p></div>
-<div data-step data-reviewer="Fable"><span class="tag">Build review &nbsp; / &nbsp; 2 of 7</span><h3>Fable <span>/</span> Plan the work</h3><p>Fable wrote the requirements and the test list. Astra would build the tool and Opus would review it.</p></div>
+<div data-step data-reviewer="Planner"><span class="tag">Build review &nbsp; / &nbsp; 2 of 7</span><h3>Planner <span>/</span> Plan the work</h3><p>The planner wrote the requirements and the test list. Astra would build the tool and Opus would review it.</p></div>
 <div data-step data-reviewer="Astra"><span class="tag">Build review &nbsp; / &nbsp; 3 of 7</span><h3>Astra <span>/</span> Build and test</h3><p>Astra wrote the tool and ran its own tests.</p><p class="finding">All 13 passed.</p></div>
 <div data-step data-reviewer="Opus"><span class="tag">Build review &nbsp; / &nbsp; 4 of 7</span><h3>Opus <span>/</span> Test overlapping jobs</h3><p>Opus repeated those tests, then started 25 jobs at once.</p><p class="finding">Across 4 runs, 5 of 100 jobs failed. Opus sent the build back.</p></div>
 <div data-step data-reviewer="Opus"><span class="tag">Build review &nbsp; / &nbsp; 5 of 7</span><h3>Opus <span>/</span> Check the first fix</h3><p>Astra fixed the first fault. Opus started 25 more jobs while 8 were still running.</p><p class="finding">20 of 25 new jobs failed. Opus asked for another fix.</p></div>
@@ -638,6 +705,7 @@
   <details class="fold"><summary>Examples by task</summary>
   <p class="legend">Access Lab uses simulated accounts and systems.</p>
   <div class="skill-links">
+    <a href="#p-silna"><span><b>AI decision review</b>Check a saved field against a handwritten correction.</span><strong>Silna sample ↗</strong></a>
     <a href="#p-accesslab"><span><b>Incident recovery</b>Check for an existing grant before retrying a failed request.</span><strong>Access Lab ↗</strong></a>
     <a href="https://github.com/CodedVibesX/temporary-access-lab/blob/main/engine/policy.js"><span><b>Access controls (IAM)</b>Block self approval and route the ticket to a backup.</span><strong>Policy logic ↗</strong></a>
     <a href="https://codedvibesx.github.io/temporary-access-lab/docs/admin-handoff.html"><span><b>Implementation and handoff</b>Test a policy change, save it and verify the rollback.</span><strong>Admin guide ↗</strong></a>
@@ -663,20 +731,18 @@
   <div class="model-tools">
     <div class="tool-openai">
       <h3><img src="img/marks/openai.svg" width="22" height="22" alt="">OpenAI</h3>
-      <p><strong>Codex</strong> is the app where I speak my requests. I use two models here.</p>
-      <p><strong>GPT 6.3 Astra</strong> handles interface design and workflow implementation. Separate sessions handle data validation and security review.</p>
-      <p><strong>GPT 6.2 Sol</strong> verifies claims against dated sources.</p>
+      <p>I use <strong>Codex</strong> to direct the team by voice and review working demos.</p>
+      <p><strong>GPT 6.3 Astra</strong> checks assumptions, compares sources and builds reports, interfaces and workflows. A fresh session verifies the evidence.</p>
     </div>
     <div class="tool-anthropic">
       <h3><img src="img/marks/anthropic.svg" width="22" height="22" alt="">Anthropic</h3>
-      <p><strong>Claude Code</strong> is the app where I run these models.</p>
-      <p><strong>Claude Fable 5.2</strong> handles AI workflow orchestration and regression testing of every fix.</p>
-      <p><strong>Claude Opus 5.5</strong> handles code review and quality assurance. I use a different vendor for this check than for the build.</p>
+      <p>In <strong>Claude Code</strong>, <strong>Claude Opus 5.6</strong> coordinates the work. Separate sessions check sources, engineering and privacy.</p>
+      <p>I used <strong>Claude Sonnet 5.6</strong> to test how an AI reader handles corrections in typed and scanned letters.</p>
     </div>
     <div class="tool-xai">
       <div class="tool-grok">
         <h3><img src="img/marks/grok.svg" width="22" height="22" alt="">xAI</h3>
-        <p>I use <strong>Grok</strong> only to find public posts on X.</p>
+        <p>I use <strong>Grok 4.7</strong> to trace public claims on X to their original posts, authors and dates.</p>
       </div>
       <div class="tool-bot">
         <h3><svg aria-hidden="true" class="mark grokbot" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="M 21.675 8.364 C 22.181 9.711 22.401 11.160 22.318 12.596 C 22.240 13.947 21.893 15.281 21.305 16.500 C 19.286 20.674 14.707 23.000 10.145 22.167 C 9.064 21.970 8.015 21.599 7.049 21.073 C 6.010 20.506 5.070 19.758 4.283 18.874 C 3.438 17.927 2.772 16.824 2.325 15.636 C 1.819 14.289 1.599 12.840 1.682 11.404 C 1.760 10.053 2.107 8.719 2.695 7.500 C 4.714 3.326 9.293 1.000 13.855 1.833 C 14.936 2.030 15.985 2.401 16.951 2.927 C 17.990 3.494 18.930 4.242 19.717 5.126 C 20.562 6.073 21.228 7.177 21.675 8.364 Z M 12.012 6.137 L 12.309 6.139 L 12.599 6.198 L 12.871 6.314 L 13.114 6.485 L 13.310 6.706 L 13.490 6.943 L 13.665 7.183 L 13.838 7.423 L 14.010 7.666 L 14.178 7.911 L 14.344 8.157 L 14.509 8.405 L 14.670 8.653 L 14.830 8.903 L 14.986 9.155 L 15.124 9.418 L 15.206 9.703 L 15.222 9.998 L 15.171 10.290 L 15.052 10.562 L 14.872 10.797 L 14.641 10.982 L 14.374 11.108 L 14.083 11.168 L 13.787 11.160 L 13.500 11.086 L 13.235 10.954 L 13.003 10.767 L 12.817 10.537 L 12.659 10.287 L 12.497 10.037 L 12.334 9.790 L 12.170 9.542 L 12.003 9.296 L 11.837 9.051 L 11.667 8.807 L 11.495 8.565 L 11.322 8.323 L 11.148 8.084 L 10.978 7.839 L 10.869 7.565 L 10.839 7.271 L 10.890 6.979 L 11.016 6.712 L 11.209 6.486 L 11.449 6.312 L 11.721 6.195 Z M 16.385 4.055 L 16.653 4.082 L 16.911 4.159 L 17.157 4.272 L 17.386 4.412 L 17.600 4.576 L 17.793 4.764 L 17.972 4.967 L 18.144 5.175 L 18.313 5.386 L 18.475 5.601 L 18.633 5.818 L 18.787 6.041 L 18.934 6.267 L 19.077 6.495 L 19.214 6.728 L 19.347 6.963 L 19.474 7.200 L 19.594 7.441 L 19.685 7.696 L 19.736 7.960 L 19.734 8.229 L 19.659 8.486 L 19.488 8.692 L 19.239 8.788 L 18.971 8.769 L 18.720 8.673 L 18.494 8.528 L 18.293 8.347 L 18.119 8.141 L 17.972 7.915 L 17.846 7.677 L 17.716 7.442 L 17.582 7.206 L 17.442 6.976 L 17.298 6.748 L 17.150 6.523 L 16.997 6.300 L 16.838 6.083 L 16.676 5.868 L 16.508 5.655 L 16.336 5.449 L 16.158 5.245 L 16.001 5.026 L 15.884 4.783 L 15.837 4.519 L 15.911 4.264 L 16.121 4.101 Z"/></svg>Grok Bot</h3>
@@ -703,7 +769,7 @@
     <li><b>June 2026</b>Trustline, Agentgate and Creative Intel.</li>
     <li><b>July 2026</b>Ran a live Palworld server with an AI agent.</li>
     <li><b>October 2026</b>Preopen and Priormap, two public sales demos.</li>
-    <li><b>December 2026</b>Exa Agent Search, Nextunit, Temporary Access Lab and Fieldnote.</li>
+    <li><b>December 2026</b><a href="#p-silna">Silna approval review</a>, Exa Agent Search, Nextunit, Temporary Access Lab and Fieldnote.</li>
     <li><b>Now</b>Looking for a full time role. New York or remote.</li></ol>
 </details>
 </div>

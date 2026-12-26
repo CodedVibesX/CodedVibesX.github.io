@@ -1,0 +1,54 @@
+/* The page and the six numbered headings supply their own timelines.
+   Without scroll timelines the original rules remain in place. */
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  @supports (animation-timeline: scroll(root)) and (animation-range: cover 5% cover 50%) {
+    body::before {
+      content: "";
+      position: fixed;
+      z-index: 10;
+      pointer-events: none;
+      inset: 0 0 auto;
+      height: 2px;
+      background: var(--demo);
+      transform: scaleX(0);
+      transform-origin: left;
+      animation: reading-distance auto linear both;
+      animation-timeline: scroll(root block);
+    }
+    body:has(dialog[open])::before { visibility: hidden; }
+
+    @keyframes reading-distance {
+      from { transform: scaleX(0); }
+      to   { transform: scaleX(1); }
+    }
+
+    /* Let the first part of the stroke take the same time on a wide
+       page as it does on a phone. The rest follows the existing rule. */
+    :is(.scoop, .headline, .att-row) .slug {
+      view-timeline-name: --numbered-heading;
+    }
+    :is(.scoop, .headline, .att-row) .slug::after {
+      --pulse-width: min(68px, 100%);
+      height: 16px;
+      background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 68 16'%3E%3Cpath d='M0 8H12L15 5L18 8H23L26 11L30 1L35 15L39 6L42 8H48Q52 3 56 8H68' fill='none' stroke='%23c42c18' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") left center / var(--pulse-width) 16px no-repeat,
+        linear-gradient(var(--hair),var(--hair)) right center / calc(100% - var(--pulse-width)) 1px no-repeat;
+      animation: section-stroke auto linear both;
+      animation-timeline: --numbered-heading;
+      animation-range: cover 4% cover 48%;
+    }
+    /* The map has the longest label and very little rule on phones. */
+    @media (max-width: 450px) {
+      .att-row .slug::after {
+        height: 1px;
+        background: var(--hair);
+        animation: none;
+      }
+    }
+    @keyframes section-stroke {
+      0%   { clip-path: inset(0 100% 0 0); }
+      43%  { clip-path: inset(0 calc(100% - var(--pulse-width)) 0 0); }
+      100% { clip-path: inset(0 0 0 0); }
+    }
+  }
+}

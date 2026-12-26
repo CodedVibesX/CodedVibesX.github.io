@@ -29,8 +29,8 @@
     {
       id: 'ai', label: 'AI Operations',
       featured: ['auto-routing', 'ai-evaluations', 'ai-guardrails'],
-      example: 'exa-agentsearch', action: 'Compare the runs',
-      story: 'I tested how one instruction changed which search tool an agent chose first.'
+      example: 'approval-still-good', action: 'See the AI test',
+      story: 'I tested whether two models could tell when a clinic needed to ask the insurer a question before clearing a visit.'
     },
     {
       id: 'fde', label: 'Forward Deployed Engineering',

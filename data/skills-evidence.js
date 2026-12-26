@@ -69,6 +69,58 @@ window.skillsEvidence = {
   ],
   "samples": [
     {
+      "id": "approval-still-good",
+      "name": "Is this approval still good?",
+      "public": true,
+      "one_line": "Checks fictional therapy authorizations and shows when the clinic needs to ask the insurer.",
+      "data_kind": "simulated",
+      "demo": "https://codedvibes.si/approval-still-good/",
+      "skills": [
+        {
+          "skill": "ai-evaluations",
+          "evidence": "Two models each went from 3 false approvals in 9 cases to 0 in 9 on the same fictional letters after three instructions changed.",
+          "url": "https://codedvibes.si/approval-still-good/#deployment",
+          "count": "Compare the runs"
+        },
+        {
+          "skill": "ai-guardrails",
+          "evidence": "Keeps both end dates visible and asks for a check when the choice of date would change the decision.",
+          "url": "https://github.com/CodedVibesX/approval-still-good/blob/main/test/decide.test.mjs#L76-L93",
+          "count": "Check both dates"
+        },
+        {
+          "skill": "auto-routing",
+          "evidence": "Groups 12 fictional visits into 8 planned calls, each with a question, an owner and a due date.",
+          "url": "https://codedvibes.si/approval-still-good/#calls",
+          "count": "See the call plan"
+        },
+        {
+          "skill": "auto-recovery",
+          "evidence": "Retries a save after a lost reply and a reload. The test checks that the retry preserves a later edit.",
+          "url": "https://github.com/CodedVibesX/approval-still-good/blob/main/test/events.test.mjs#L42-L63",
+          "count": "Read the retry test"
+        },
+        {
+          "skill": "fde-data-checks",
+          "evidence": "Checks for missing evidence in the decision records. A test removes one letter line to verify the check catches it.",
+          "url": "https://github.com/CodedVibesX/approval-still-good/blob/main/test/data.test.mjs#L66-L73",
+          "count": "Inspect the data check"
+        },
+        {
+          "skill": "fde-acceptance-tests",
+          "evidence": "Checks 39 visits for 16 fictional patients against expected answers and tests dates on either side of approval limits.",
+          "url": "https://github.com/CodedVibesX/approval-still-good/blob/main/test/data.test.mjs#L79-L108",
+          "count": "Read the date tests"
+        },
+        {
+          "skill": "fde-handoffs",
+          "evidence": "Proposes a staged rollout with owners, reasons to pause and a way to return to manual review.",
+          "url": "https://codedvibes.si/approval-still-good/#operations",
+          "count": "Read the rollout plan"
+        }
+      ]
+    },
+    {
       "id": "temporary-access-lab",
       "name": "Temporary Access Lab",
       "public": true,

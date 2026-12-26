@@ -536,8 +536,8 @@ progress{width:100%;height:6px;margin:14px 0;accent-color:var(--ink);flex:none}
   .desks button{font-size:12.5px;letter-spacing:-.04em}
 }
 @media(min-width:661px) and (max-width:980px){
-  .projects article:nth-of-type(3n){grid-column:1/-1}
-  .projects :is([data-category="gtm"],[data-category="ai"]):nth-of-type(3n){justify-self:center;width:calc((100% - var(--gap))/2)}
+  .projects :is(#p-preopen,#p-artisan,#p-priormap){grid-column:1/-1}
+  .projects :is(#p-preopen,#p-artisan){justify-self:center;width:calc((100% - var(--gap))/2)}
 }
 .companion summary{border-color:var(--hair);padding-block:10px;display:grid;grid-template-columns:minmax(72px,30%) 1fr auto;gap:10px;line-height:1.3}
 .companion summary img{width:100%;height:auto;border-radius:3px;border:1px solid var(--hair)}
@@ -873,12 +873,37 @@ progress{width:100%;height:6px;margin:14px 0;accent-color:var(--ink);flex:none}
   .contact-address .address-fallback[hidden]{display:block!important}
 }
 
-/* Independent approval review */
-.scoop.silna{border-top:1px solid var(--hair);scroll-margin-top:70px}
-.silna-image{overflow:hidden;border-radius:7px;border:1px solid var(--hair);background:white}
+/* The featured approval case belongs to the AI Operations desk. */
+#p-silna:not([hidden]){grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);grid-template-rows:auto auto auto;column-gap:clamp(26px,4.6vw,75px);align-content:center;padding-block:clamp(20px,2vw,32px) 0;scroll-margin-top:24px}
+#p-silna .title{align-self:end;grid-area:1/2}
+#p-silna .title .tag{color:#684278;letter-spacing:.055em;line-height:1.45}
+#p-silna h3{font-size:clamp(28px,3vw,45px);line-height:1.07;letter-spacing:-.045em;text-wrap:balance}
+.silna-image{display:block;grid-area:1/1/4/2;align-self:center;border-radius:7px;overflow:hidden;border:1px solid #d8ccdb;background:white;box-shadow:0 8px 22px #3c1c4c0a}
 .silna-image img{display:block;width:100%;height:auto}
 .silna-image:hover{border-color:var(--demo)}
-.silna .slug{margin-bottom:10px}
-.scoop.silna h2{white-space:normal;font-size:clamp(26px,2.6vw,38px);letter-spacing:-.042em}
-.silna .read{margin-top:5px}
-@media(max-width:760px){.silna-image{max-width:460px;justify-self:center}}
+#p-silna .story{grid-area:2/2;align-self:center;margin:17px 0 14px;font-size:clamp(16px,1.28vw,19px);max-width:58ch}
+#p-silna .story h4{font-size:1.13em;line-height:1.24;text-wrap:pretty}
+#p-silna .rule{background:#f4eff6;border-color:#ded3e4;color:#432557;font-family:var(--sans);font-size:16px;letter-spacing:-.01em}
+#p-silna .sources{display:block;grid-area:3/2;align-self:start;margin:0}
+#p-silna .actions{margin-top:0}
+#p-silna .proof{flex-wrap:wrap;gap:0 18px}
+#p-silna .proof a{white-space:nowrap}
+@media(min-width:981px){.story-picker[data-category="ai"]{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:661px) and (max-width:980px){.story-picker[data-category="ai"]{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:980px){
+ #p-silna:not([hidden]){grid-template-columns:1fr 1fr;column-gap:22px}
+ #p-silna .title{grid-area:1/1/2/3;margin-bottom:16px}
+ .silna-image{grid-area:2/1/4/2}
+ #p-silna .story{margin-top:0}
+}
+@media(max-width:760px){
+ #p-silna:not([hidden]){display:flex}
+ #p-silna .title,#p-silna .story,#p-silna .sources{align-self:stretch}
+ #p-silna .story{margin:16px 0;max-width:none}
+ #p-silna .btn{flex:1}
+ #p-silna .proof{gap:0 11px}
+ #p-silna .proof a{font-size:14px;padding:0}
+ .silna-image{width:min(100%,520px)}
+}
+@media(max-width:660px){.story-picker[data-category="ai"]{grid-template-columns:1fr}}
+@media(max-width:365px){#p-silna .proof{display:grid;grid-template-columns:1fr 1fr}}
