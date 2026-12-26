@@ -62,7 +62,7 @@
   const projectIntro = one('#lead-proof');
   const groups = {
     gtm: [projectIntro.textContent],
-    ai: ['Evaluate search tools, run a live server and review agent research.', 'Compare Exa searches', '#benefits'],
+    ai: ['Check AI decisions, evaluate search tools and review agent research.', 'See the Silna sample', '#p-silna'],
     fde: ['Adapt access rules, verify funding dates and prioritize calls for a sales team.', 'Read the approval case', '#access-case']
   };
   const action = one('[data-role-action]');

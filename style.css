@@ -872,3 +872,13 @@ progress{width:100%;height:6px;margin:14px 0;accent-color:var(--ink);flex:none}
   #grokbot,#grokbot p{color:#000;background:#fff}
   .contact-address .address-fallback[hidden]{display:block!important}
 }
+
+/* Independent approval review */
+.scoop.silna{border-top:1px solid var(--hair);scroll-margin-top:70px}
+.silna-image{overflow:hidden;border-radius:7px;border:1px solid var(--hair);background:white}
+.silna-image img{display:block;width:100%;height:auto}
+.silna-image:hover{border-color:var(--demo)}
+.silna .slug{margin-bottom:10px}
+.scoop.silna h2{white-space:normal;font-size:clamp(26px,2.6vw,38px);letter-spacing:-.042em}
+.silna .read{margin-top:5px}
+@media(max-width:760px){.silna-image{max-width:460px;justify-self:center}}
