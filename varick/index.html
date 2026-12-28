@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A film for Varick, by CodedVibes</title>
+<meta name="description" content="An invoice needs 25 minutes of work and takes 11 days. Varick's own argument as a 39 second film. An unofficial concept by CodedVibes.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F3F4F7">
+<link rel="canonical" href="https://codedvibes.si/varick/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%232563EB'/%3E%3Cpath d='M12.5 9.8v12.4L22.6 16z' fill='%23fff'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CodedVibes">
+<meta property="og:url" content="https://codedvibes.si/varick/">
+<meta property="og:title" content="A film for Varick">
+<meta property="og:description" content="39 seconds on why 25 minutes of work take 11 days. An unofficial concept film by CodedVibes.">
+<meta property="og:image" content="https://codedvibes.si/varick/share.jpg">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="The name Varick in large letters. The dot on the i is a blue play button.">
+<meta property="og:video" content="https://codedvibes.si/varick/film.mp4">
+<meta property="og:video:type" content="video/mp4">
+<meta property="og:video:width" content="1920">
+<meta property="og:video:height" content="1080">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@CodedVibes">
+<meta name="twitter:creator" content="@CodedVibes">
+<meta name="twitter:title" content="A film for Varick">
+<meta name="twitter:description" content="39 seconds on why 25 minutes of work take 11 days. An unofficial concept film by CodedVibes.">
+<meta name="twitter:image" content="https://codedvibes.si/varick/share.jpg">
+<meta name="twitter:image:alt" content="The name Varick in large letters. The dot on the i is a blue play button.">
+<style>
+@font-face{font-family:Geist;src:url(../fonts/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--ink:#0F1B2D;--soft:#46526A;--blue:#2563EB;color-scheme:light}
+*{box-sizing:border-box;margin:0}
+html{background:#EEF1F7;-webkit-text-size-adjust:100%}
+body{min-height:100vh;min-height:100svh;font:450 17px/1.55 Geist,system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,#F3F4F7 0%,#E8ECF5 48%,#D5DEF1 100%)}
+main{width:min(1180px,100% - 32px);margin:0 auto;padding:16px 0 64px}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:4px;border-radius:6px}
+
+.film{position:relative;container-type:inline-size;aspect-ratio:16/9;border-radius:clamp(10px,1.7vw,22px);background:#EEF1F7;box-shadow:0 2px 3px rgba(15,27,45,.06),0 30px 70px rgba(37,71,150,.18)}
+.film video{display:block;width:100%;height:100%;border-radius:inherit;background:#EEF1F7}
+.play{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;border-radius:inherit;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.play[hidden]{display:none}
+/* The dot on the i of the cover picture grows into the play button. */
+.dot{position:absolute;left:55.83%;top:27.2%;width:clamp(42px,8.4cqw,104px);aspect-ratio:1;border-radius:50%;background:linear-gradient(180deg,#3B76F6,#1F57DC);box-shadow:0 10px 26px rgba(37,99,235,.38);transform:translate(-50%,-50%);transition:transform .25s cubic-bezier(.2,.8,.2,1);animation:grow .75s cubic-bezier(.2,.9,.25,1) .35s backwards}
+.dot svg{position:absolute;left:29%;top:24%;width:52%;height:52%}
+.play:hover .dot,.play:focus-visible .dot{transform:translate(-50%,-50%) scale(1.08)}
+.dot svg path{animation:show .3s ease .8s backwards}
+@keyframes grow{from{transform:translate(-50%,calc(-50% + 1.13cqw)) scale(.508)}}
+@keyframes show{from{opacity:0}}
+
+.cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 24px;margin-top:14px;font-size:15px;color:var(--soft)}
+.about{display:grid;gap:18px 64px;margin-top:40px}
+h1,h2{font-weight:500;letter-spacing:-.035em;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(38px,5.4vw,64px)}
+.about p{max-width:36em;font-size:clamp(18px,1.55vw,20px);line-height:1.5}
+.about p+p{margin-top:.8em}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:26px}
+.go a:not(.main){padding:10px 0}
+.main{display:inline-block;padding:13px 22px 14px;border-radius:999px;background:var(--blue);color:#fff;font-weight:550;text-decoration:none;transition:background .15s}
+.main:hover{background:#1D4FC4}
+.main:focus-visible{border-radius:999px}
+
+.made{margin-top:64px}
+h2{font-size:clamp(24px,2.4vw,30px)}
+dl{display:grid;gap:22px 48px;margin-top:22px}
+dt{font-weight:600}
+dd{margin:2px 0 0;max-width:34em;color:var(--soft)}
+.note{margin-top:52px;font-size:15px;color:var(--soft);max-width:62em}
+details{margin-top:14px;font-size:15px;color:var(--soft)}
+summary{width:max-content;padding:8px 0;cursor:pointer;color:var(--ink)}
+details ol{margin:6px 0 0;padding-left:1.5em;max-width:60em}
+details li{margin-top:5px;padding-left:.25em}
+
+@media (max-width:480px){.main{width:100%;text-align:center}}
+@media (min-width:720px){dl{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:900px){main{width:min(1180px,100% - 80px);padding-top:28px}.about{grid-template-columns:5fr 7fr;margin-top:48px}dl{grid-template-columns:repeat(3,1fr)}}
+/* On a laptop the whole film fits on the first screen, with the heading below it. */
+@media (min-width:900px) and (min-height:600px){main{width:min(1180px,100% - 80px,(100vh - 170px)*16/9)}}
+@media (prefers-reduced-motion:reduce){.dot,.dot svg path{animation:none;transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <div class="film">
+    <video id="film" controls preload="metadata" poster="poster.jpg" width="1920" height="1080" aria-label="A film for Varick, 39 seconds" aria-describedby="words">
+      <source src="film.mp4" type="video/mp4">
+      <a href="film.mp4">Open the film</a>
+    </video>
+    <button class="play" id="play" type="button" aria-label="Play the film, 39 seconds, with sound" hidden>
+      <span class="dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.6v16.8a1.2 1.2 0 0 0 1.84 1.01l13.2-8.4a1.2 1.2 0 0 0 0-2.02l-13.2-8.4A1.2 1.2 0 0 0 5 3.6z" fill="#fff"/></svg></span>
+    </button>
+  </div>
+  <p class="cap"><span id="time">39 seconds, best with sound</span><span>Unofficial concept film</span></p>
+
+  <section class="about">
+    <h1>A film for Varick</h1>
+    <div>
+      <p>An invoice needs 25 minutes of work and takes 11 days. That argument is Varick's own. I turned it into 39 seconds.</p>
+      <p>I'm Larry, a 911 EMT in New York. I direct a team of AI agents, and this is what we made in one evening.</p>
+      <div class="go">
+        <a class="main" href="https://x.com/CodedVibes">@CodedVibes on X</a>
+        <a href="mailto:codedvibesx@gmail.com?subject=The%20Varick%20film">Email me</a>
+        <a href="https://codedvibes.si/">More of my work</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="made">
+    <h2>What went into it</h2>
+    <dl>
+      <div><dt>Direction</dt><dd>Me. The brief, the style, the pace and the last word.</dd></div>
+      <div><dt>Story</dt><dd>Built from Varick's own pages. The claims and their numbers come from varickagents.com.</dd></div>
+      <div><dt>Motion design and edit</dt><dd>Drawn in code, 60 pictures a second. One clock runs picture, sound and music.</dd></div>
+      <div><dt>People</dt><dd>Made with an AI video model, Happy Wan. Nobody in the film is real.</dd></div>
+      <div><dt>Music and sound</dt><dd>The music was written in code for this film. The effects come from a sound library.</dd></div>
+      <div><dt>Review</dt><dd>Six AI reviewers who had not seen it before checked the facts, the words and the pictures.</dd></div>
+    </dl>
+  </section>
+
+  <p class="note">This is an unofficial concept film. Varick Agents did not order it and had no part in it. The name and the wordmark belong to Varick Agents.</p>
+  <details>
+    <summary>The film in words</summary>
+    <ol id="words">
+      <li>This invoice needs 25 minutes of work. It takes 11 days.</li>
+      <li>Drawn to scale: 2 days, the buyer is in a meeting. 4 days, the boss is on a trip. Work twice as fast? Still 11 days.</li>
+      <li>The word "waiting" fills the picture. Around the dot of its i the letters change to "Varick". AI agents that run whole departments.</li>
+      <li>First, Varick sits with your team. One invoice: 17 steps. Now 7. 4 agents, 3 human decisions.</li>
+      <li>Clean invoices go through. The odd one goes to a person.</li>
+      <li>Same trip. He decides, on his phone. 3 days. Cost per invoice: $13, now $6.</li>
+      <li>Every department. A deal request took 3 days, now 8 hours. Clearing a new nurse took 19 days, now 6.</li>
+      <li>Routine work, done before the laptops open.</li>
+      <li>Varick. Agents do the work. People decide.</li>
+    </ol>
+  </details>
+</main>
+<script>
+(function () {
+  var film = document.getElementById('film'), play = document.getElementById('play'), time = document.getElementById('time');
+  film.removeAttribute('controls');
+  play.hidden = false;
+  function open() { play.hidden = true; film.setAttribute('controls', ''); }
+  play.addEventListener('click', function () {
+    open();
+    film.focus({ preventScroll: true });
+    var started = film.play();
+    if (started) started.catch(function () { /* the browser's own play button is there now */ });
+  });
+  film.addEventListener('play', open);
+  film.querySelector('source').addEventListener('error', function () {
+    open();
+    time.innerHTML = 'The film did not load here. <a href="film.mp4">Open the film on its own</a>';
+  });
+})();
+</script>
+</body>
+</html>
