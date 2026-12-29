@@ -62,6 +62,7 @@
   const projectIntro = one('#lead-proof');
   const groups = {
     gtm: [projectIntro.textContent],
+    design: ['Product demos. Play either film or jump to a specific skill.'],
     ai: ['Check AI decisions, evaluate search tools and review agent research.', 'See the Silna test', '#decision-silna'],
     fde: ['Adapt access rules, verify funding dates and prioritize calls for a sales team.', 'Read the approval case', '#access-case']
   };
@@ -69,7 +70,7 @@
   const decisions = one('#decisions');
   const decisionRoles = one('#decision-roles', decisions);
   const decisionButtons = roleButtons.map(button => {
-    button.setAttribute('aria-controls', 'project-list story-options decision-examples');
+    button.setAttribute('aria-controls', 'project-list demos story-options decision-examples');
     const copy = button.cloneNode(true);
     copy.type = 'button';
     copy.value = button.dataset.role;
@@ -108,7 +109,13 @@
     selectExample(lastExample.get(role) || cards.find(card => !card.hidden).dataset.project);
     picker.dataset.category = role;
     projectIntro.textContent = lead;
-    one('[data-intro-open]').hidden = !!destination;
+    one('[data-intro-open]').hidden = !!destination || role === 'design';
+    one('[data-fde-preview]').hidden = role !== 'fde';
+    if(one('[data-role="design"]')) {
+      one('#demos').hidden = role !== 'design';
+      one('#project-list').hidden = role === 'design';
+      if(role !== 'design') all('#demos video').forEach(v=>v.pause());
+    }
     action.hidden = !destination;
     if (destination) {
       action.textContent = label + ' ↓';
@@ -118,7 +125,7 @@
   }
   roleButtons.forEach(button => button.onclick = () => {
     showProjects(button.dataset.role);
-    if (/^#(?:decision-|p-)/.test(location.hash)) history.replaceState(null, '', '#work');
+    if (/^#(?:decision-|p-|demos|watch-)/.test(location.hash)) history.replaceState(null, '', '#work');
   });
   showProjects('gtm', false);
   one('.edition').hidden = false;
@@ -133,6 +140,9 @@
   });
 
   function revealCard(hash) {
+    if (hash === '#demos' && one('[data-role="design"]')) {
+      showProjects('design',false);one('#work').scrollIntoView();return;
+    }
     const decision = examples.find(example => '#' + example.panel.id === hash);
     if (decision) {
       lastExample.set(decision.card.dataset.category, decision.card.dataset.project);

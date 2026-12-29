@@ -23,20 +23,26 @@
     {
       id: 'gtm', label: 'GTM Engineering',
       featured: ['gtm-lead-qualification', 'gtm-crm-exports', 'gtm-sales-workflows'],
-      example: 'nextunit', action: 'View lead criteria',
-      story: 'I separated 52 potential leads from 110 accounts that needed a closer look.'
+      example: 'clay-catalyst', action: 'See the decision',
+      story: 'Of 34 companies that mentioned Clay in job ads, only 13 described using it. I wanted the shortlist to reflect that distinction.'
     },
     {
       id: 'ai', label: 'AI Operations',
       featured: ['auto-routing', 'ai-evaluations', 'ai-guardrails'],
       example: 'approval-still-good', action: 'See the AI test',
-      story: 'I tested whether two models could tell when a clinic needed to ask the insurer a question before clearing a visit.'
+      story: 'After three instruction changes, both models went from 3 false approvals to 0 on the same 9 fictional cases. Fresh cases still need testing.'
     },
     {
       id: 'fde', label: 'Forward Deployed Engineering',
-      featured: ['fde-acceptance-tests', 'fde-data-checks', 'fde-handoffs'],
-      example: 'temporary-access-lab', action: 'See the approval test',
-      story: 'I required a second person to approve access and checked that the simulation blocked self approval.'
+      featured: ['fde-acceptance-tests', 'fde-payments', 'fde-handoffs'],
+      example: 'clay-catalyst', action: 'Try the crash test',
+      story: 'We interrupted a $450 test payout at 40 different moments. Every run ended with one transfer in Stripe’s sandbox.'
+    },
+    {
+      id:'design', label:'Design',
+      featured:['design-data','design-story','design-motion'],
+      example:'varick-film', action:'Watch at 0:04',
+      story:'A timeline shows why cutting 25 minutes of work in half barely changes the 11 days it takes to approve an invoice.'
     }
   ].map(front => {
     const rows = skills.filter(k => k.id.startsWith(front.id + '-') ||
@@ -68,8 +74,8 @@
   let overviewButton = null;
   const overview = document.querySelector('#skills .sc-overview');
   const lead = el('p', 'lead');
-  lead.append(el('strong', 'headline-count', publicSamples.length + ' public work samples so far.'),
-    ' Each mark represents one sample. Select a skill to see the projects behind it.');
+  lead.append(el('strong', 'headline-count', publicSamples.length + ' projects. ' + skills.length + ' skills.'),
+    ' I update this as I build and test new projects. Select a skill to see which projects count toward it.');
   const columns = el('div', 'columns');
   overview.append(lead, columns);
   library.querySelector('summary').textContent = 'Explore all ' + skills.length + ' skills and their evidence';
@@ -101,18 +107,19 @@
       ticks.style.setProperty('--samples', publicSamples.length);
       ticks.setAttribute('aria-hidden', 'true');
       for (const s of k.samples) ticks.append(el('span', 'tick'));
-      bar.append(label, ticks);
+      bar.append(label);
       bars.append(bar);
     }
     column.append(title, bars);
     const sample = publicSamples.find(s => s.id === front.example);
     const claim = sample?.skills.find(t => t.skill === (front.id === 'ai' ? 'ai-evaluations' : front.featured[0]));
-    const url = front.id === 'fde' ? approval.querySelector('.proof a')?.href : claim?.url;
+    const url = front.id === 'fde' ? 'https://codedvibes.si/clay-catalyst/?page=pay' : front.id === 'gtm' ? '#decision-catalyst' : claim?.url;
     if (sample && url) {
       const feature = el('div', 'feature');
-      feature.append(el('h4', 'example', sample.name), el('p', 'story', front.story),
+      const headlines={gtm:'Qualifying prospects',ai:'Evaluating AI decisions',fde:'Recovering payments',design:'Visualizing a delay'};
+      feature.append(el('span','source',front.id==='ai'?'Silna Health':sample.name),el('h4','example',headlines[front.id]), el('p', 'story', front.story),
         link(url, front.action, sample.name));
-      column.append(feature);
+      column.insertBefore(feature,bars);
     }
     columns.append(column);
   }
@@ -280,7 +287,7 @@
         panel.append(item);
       }
     } else {
-      panel.append(el('p', 'description', k.plain + '.'));
+      panel.append(el('p', 'description', k.plain.replace(/[.]$/, '') + '.'));
       for (const s of k.samples) {
         const item = el('div', 'record');
         const h = el('h4', 'subhead');

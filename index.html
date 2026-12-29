@@ -18,6 +18,10 @@
     wave.setAttribute('aria-pressed', String(active));
     wave.setAttribute('aria-label', active ? 'Pause city sounds' : 'Play city sounds');
   }
+  // Silence the city loop once a visitor chooses a film. The audio toggle can restart it.
+  document.addEventListener('play', event => {
+    if (event.target.matches?.('#demos video')) { wanted = false; pause(); }
+  }, true);
   function play() {
     if (document.hidden || !wanted || !track.paused) return;
     const attempt = ++version;
@@ -58,7 +62,7 @@
     paint(playing);
   }, {once: true});
   function firstInput(e) {
-    if (!wanted || !e.isTrusted || e.target.closest?.('#audioNY') ||
+    if (e.target.closest?.('#demos, [data-watch]') || !wanted || !e.isTrusted || e.target.closest?.('#audioNY') ||
         e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.type === 'keydown' && ['Tab','Escape','Shift','Control','Meta','Alt'].includes(e.key)) return;
     if (e.type === 'pointerdown' && e.pointerType !== 'mouse') return;
@@ -119,17 +123,21 @@
 <link rel="stylesheet" href="reading-line.css?v=1">
 <script src="case-reader.js?v=1" defer></script>
 <noscript><style>.doors form,[data-copy-question]{display:none}</style></noscript>
-<script src="app.js?v=nav27" defer></script>
+<script src="app.js?v=design29" defer></script>
 <script src="team-tree.js?v=roles15" defer></script>
 <script src="data/skills-evidence.js?v=selected7" defer></script>
-<script src="skills-chart.js?v=skills15" defer></script>
+<script defer src="features/evidence.js?v=design29"></script>
+<script src="skills-chart.js?v=skills29" defer></script>
 <script src="map/food.js" defer></script>
 <script src="map/map.js?v=visits2" defer></script>
 <script src="map/brooklyn.js" defer></script>
 <script src="map/route-view.js?v=visits1" defer></script>
 <script src="map/visits.js?v=visits2" defer></script>
-<script defer src="brooklyn.js?v=ink6"></script><link rel="stylesheet" href="sound.css"></head>
-<body id="top">
+<script defer src="brooklyn.js?v=ink6"></script><link rel="stylesheet" href="sound.css">
+<link rel="stylesheet" href="features/showcase.css?v=design29">
+<script defer src="features/player.js?v=design29"></script>
+</head>
+<body id="top" class="with-design">
 <header>
   <div class="wrap mast">
     <a href="#top" class="brand"><span class="wordmark">CodedVibes</span></a>
@@ -244,7 +252,7 @@
   </div>
 </section>
 <section class="wrap section" id="work" tabindex="-1" aria-label="Selected projects">
-  <div class="headline"><div class="slug">02 &nbsp; / &nbsp; Selected projects</div><h2>Explore my work by role</h2></div>
+  <div class="headline"><div class="slug">02 &nbsp; / &nbsp; Selected projects</div><div class="work-title"><h2>Explore my work by role</h2><a href="#demos" class="movies-link"><span aria-hidden="true">▶</span> Product demos <span aria-hidden="true">↓</span></a></div></div>
   <div class="edition" hidden>
     <div class="desks" role="group" aria-label="Explore projects by role">
       <button data-role="gtm" aria-pressed="true" aria-controls="project-list">
@@ -259,14 +267,32 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l8-5 8 5-8 5zM4 13l8 5 8-5M4 17l8 5 8-5"/></svg>
         <span>Forward Deployed Engineering</span>
       </button>
+      <button type="button" data-role="design" aria-pressed="false" aria-controls="demos"><svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" fill="none" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m10 8 6 4-6 4z"/></svg><span>Design</span></button>
     </div>
     <div class="project-context">
-      <p id="lead-proof" aria-live="polite">Route demo requests, qualify accounts and plan sales visits. Sales results are unmeasured.</p>
+      <p id="lead-proof" aria-live="polite">Find prospects, route replies and plan sales visits. Sales results are unmeasured.</p>
       <button class="btn ink" data-intro-open aria-haspopup="dialog"><svg class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><path d="M6 3l14 9-14 9z"/></svg>Walk through Preopen</button>
       <a class="btn ink" data-role-action hidden></a>
     </div>
   </div>
   <div class="projects" id="project-list">
+    <article data-project="catalyst" id="p-catalyst" tabindex="-1" data-category="gtm" aria-labelledby="clay-heading">
+      <div class="catalyst-copy">
+        <div class="eyeline"><span>Featured work</span> / Independent concept</div>
+        <h3 id="clay-heading">Clay Catalyst</h3>
+        <p class="cc-question">Clay helps businesses find customers. Who should Clay call next?</p>
+        <p>We scanned <strong>29,953 public job ads</strong> and looked closely at <strong>19 companies</strong>. Pick one to see the case for and against reaching out.</p>
+        <div class="cc-links">
+          <a class="btn demo" href="https://codedvibes.si/clay-catalyst/">Open demo ↗</a>
+          <a class="btn code" href="#demos" data-watch="clay" data-time="0">▶ &nbsp; Watch 0:57</a>
+          <a href="https://github.com/CodedVibesX/clay-catalyst" class="code-link">Code ↗</a>
+        </div>
+      </div>
+      <a class="catalyst-art" href="https://codedvibes.si/clay-catalyst/" aria-label="Explore the Clay Catalyst marketplace">
+        <img src="features/catalyst.webp" width="1280" height="720" loading="lazy" alt="Clay shop with a path from public job ads to a ranked list of companies.">
+      </a>
+    </article>
+
     <article data-project="fieldnote" id="p-fieldnote" tabindex="-1" data-category="gtm">
       <div class="title"><span class="tag">Fictional CRM data</span><h3>Fieldnote</h3></div>
       <figure><img src="img/demos/fieldnote.webp" width="1280" height="750" alt="Fieldnote tour with three checks for a sales workflow."></figure>
@@ -386,6 +412,12 @@
         <div class="proof" aria-label="Evidence for Artisan Hiring Desk"><a href="https://codedvibesx.github.io/artisan-hiring-desk/#mission">Replay a decision ↗</a><a href="https://github.com/CodedVibesX/artisan-hiring-desk/blob/main/workflow/process.js#L40-L62">Workflow rules ↗</a></div>
       </div>
     </article>
+    <div class="pay-example" data-fde-preview hidden>
+      <div><span class="eyeline">Clay Catalyst &nbsp; / &nbsp; Payment recovery</span>
+      <h3>Did the expert already get paid?</h3>
+      <p>Interrupt a simulated $450 transfer. Restart the shop and compare what happens with and without a check for the first payment.</p></div>
+      <a class="btn demo" href="https://codedvibes.si/clay-catalyst/?page=pay">Try the crash test ↗</a>
+    </div>
     <article data-project="accesslab" id="p-accesslab" tabindex="-1" data-category="fde">
       <div class="title"><span class="tag">IT simulation · Dec 2026</span><h3>Temporary Access Lab</h3></div>
       <figure style="background:#fcf7eb">
@@ -437,6 +469,42 @@
       </div>
     </article>
   </div>
+<section id="demos" class="showreel" aria-label="Product demos" tabindex="-1">
+
+  <div class="film-pair">
+    <div class="film-entry" id="p-film-clay" data-project="film-clay" data-category="design" tabindex="-1">
+      <div class="player">
+        <video playsinline preload="none" controls width="1920" height="1080" id="watch-clay" aria-label="Clay Catalyst product film" aria-describedby="clay-blurb" poster="features/shop.jpg" src="/clay-catalyst/film.mp4"></video>
+        <button class="film-cover" data-watch="clay" data-time="0" aria-label="Play Clay Catalyst, 57 seconds" hidden><span>▶ &nbsp; Play film</span><time>0:57</time></button>
+        <a class="film-fallback" hidden href="https://codedvibes.si/clay-catalyst/film.html">Open the Clay Catalyst film ↗</a>
+      </div>
+      <div class="eyeline">01 / Product storytelling</div>
+      <h3>Clay Catalyst</h3>
+      <p id="clay-blurb">An empty shop turns into a search for Clay’s next customer. The demo follows a buyer from hiring an expert to a simulated payout that survives a crash.</p>
+      <div class="chapters" aria-label="Clay Catalyst moments">
+        <button data-watch="clay" data-time="10"><time>0:10</time>Visual storytelling</button>
+        <button data-watch="clay" data-time="18"><time>0:18</time>Account ranking</button>
+        <button data-watch="clay" data-time="30"><time>0:30</time>Payment recovery</button>
+      </div>
+    </div>
+    <div class="film-entry" id="p-film-varick" data-project="film-varick" data-category="design" tabindex="-1">
+      <div class="player">
+        <video playsinline preload="none" controls width="1920" height="1080" id="watch-varick" aria-label="Varick invoice concept film" aria-describedby="varick-blurb" poster="features/invoice.jpg" src="/varick/film.mp4"></video>
+        <button class="film-cover" data-watch="varick" data-time="0" aria-label="Play Varick, 39 seconds" hidden><span>▶ &nbsp; Play film</span><time>0:39</time></button>
+        <a class="film-fallback" hidden href="https://codedvibes.si/varick/film.mp4">Open the Varick film ↗</a>
+      </div>
+      <div class="eyeline">02 / Motion design</div>
+      <h3>Varick</h3>
+      <p id="varick-blurb">Why does 25 minutes of invoice work take 11 days? This concept film shows where approvals stall and how routing only exceptions to a person could cut that to 3 days.</p>
+      <div class="chapters" aria-label="Varick moments">
+        <button data-watch="varick" data-time="4"><time>0:04</time>Data visualization</button>
+        <button data-watch="varick" data-time="11"><time>0:11</time>Motion typography</button>
+        <button data-watch="varick" data-time="20"><time>0:20</time>Workflow design</button>
+      </div>
+    </div>
+  </div>
+</section>
+
   <section class="notes" id="decisions" aria-labelledby="build-title">
     <div class="slug">Decisions I Made</div>
     <div class="decision-header">
@@ -444,6 +512,12 @@
       <div id="decision-roles" role="group" aria-label="Choose a role for projects and decisions" hidden></div>
     </div>
     <div class="story-picker" id="story-options" role="group" aria-label="Choose a project to see my decision" hidden>
+      <button type="button" data-story="catalyst" aria-pressed="false" aria-controls="decision-catalyst">
+        <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15.1 15.1 21 21M7 10l2 2 4-4"/></svg>
+        <span><strong>Check buyer signals</strong>Clay Catalyst</span>
+      </button>
+      <button type="button" data-story="film-clay" aria-pressed="false" aria-controls="decision-film-clay"><svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" fill="none" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m10 8 6 4-6 4z"/></svg><span><strong>Tell a product story</strong>Clay Catalyst</span></button>
+      <button type="button" data-story="film-varick" aria-pressed="false" aria-controls="decision-film-varick"><svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" fill="none" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m10 8 6 4-6 4z"/></svg><span><strong>Visualize a delay</strong>Varick</span></button>
       <button type="button" data-story="fieldnote" aria-pressed="false" aria-controls="decision-fieldnote">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 5h18v13H3z M3 6l9 7 9-7 M16 16h6m-3-3 3 3-3 3"/></svg>
         <span><strong>Route sales replies</strong>Fieldnote</span>
@@ -486,6 +560,17 @@
       </button>
     </div>
     <div class="story-panels" id="decision-examples" aria-live="polite" aria-atomic="true">
+      <section id="decision-catalyst" data-choice="catalyst" aria-label="Clay Catalyst decision">
+        <h3>Inside Clay Catalyst</h3>
+        <ol>
+          <li><h4>Problem</h4><p>The first search ruled out <strong>34 companies</strong> because a job ad mentioned Clay. Did all 34 actually use it?</p></li>
+          <li><h4>My decision</h4><p>I wanted the team to look for evidence both ways. A request for Clay experience alone tells us what a candidate should know.</p></li>
+          <li><h4>Result</h4><p><strong>13</strong> described using Clay. <strong>20</strong> only asked for experience. One described its customers. We kept the uncertainty visible.</p></li>
+        </ol>
+        <div class="decision-links"><a href="#p-catalyst">Clay Catalyst ↑</a><a href="https://github.com/CodedVibesX/clay-catalyst/blob/main/data/signals_run.json">Check the counts ↗</a></div>
+      </section>
+      <section id="decision-film-clay" data-choice="film-clay" aria-label="Clay Catalyst film decision"><h3>Inside the Clay Catalyst film</h3><ol><li><h4>Problem</h4><p>A film about a payment crash alone left out the reason anyone would use the shop.</p></li><li><h4>Design choice</h4><p>I brought the opening back to Clay’s own customer search. The same clay shopkeeper leads into the live demo.</p></li><li><h4>On screen</h4><p>The film moves from the empty shop to a prospect list, then shows what happens when the expert gets paid.</p></li></ol><div class="decision-links"><a href="#demos" data-watch="clay" data-time="10">Play that moment ↑</a></div></section>
+      <section id="decision-film-varick" data-choice="film-varick" aria-label="Varick film decision"><h3>Inside the Varick film</h3><ol><li><h4>Problem</h4><p>The invoice needs 25 minutes of work. Where do the other 11 days go?</p></li><li><h4>Design choice</h4><p>One timeline shows how little changes when processing takes half as long. Then the approval steps change.</p></li><li><h4>On screen</h4><p>A second trip through the same example shows how Varick could shorten the process to 3 days.</p></li></ol><div class="decision-links"><a href="#demos" data-watch="varick" data-time="4">Play that moment ↑</a></div></section>
       <section id="decision-fieldnote" data-choice="fieldnote" aria-label="Fieldnote decision">
         <h3>Inside Fieldnote</h3>
         <ol>
@@ -694,8 +779,8 @@
   </details>
   </div>
 </section>
-<section class="wrap section" id="skills" tabindex="-1" aria-label="Skills I Bring">
-  <div class="headline"><div class="slug">05 &nbsp; / &nbsp; Skills</div><h2>Skills I Bring</h2></div>
+<section class="wrap section" id="skills" tabindex="-1" aria-label="Skills I Bring Today">
+  <div class="headline"><div class="slug">05 &nbsp; / &nbsp; Skills</div><div class="skills-date"><h2>Skills I Bring Today</h2><time datetime="2026-12-29">December 2026</time></div></div>
   <div class="sc-overview"></div>
   <details class="fold" id="skills-library">
   <summary>Explore all skills and their evidence</summary>
